@@ -225,8 +225,7 @@ body::after{
 .hud-top{display:flex; justify-content:space-between; align-items:center;}
 .pill{font-size:13px; font-weight:900; padding:6px 12px; border-radius:999px; background:#fff; border:1.5px solid var(--line); color:var(--navy-2);}
 .pill-dnum{background:var(--yellow); border-color:transparent; color:var(--navy);}
-.balance-box{position:relative; background:var(--navy); color:#fff; border-radius:22px; padding:14px 18px 16px; box-shadow:var(--shadow); overflow:hidden;}
-.balance-box::after{content:""; position:absolute; right:-30px; top:-40px; width:150px; height:150px; border-radius:50%; background:rgba(255,201,60,.14); pointer-events:none;}
+.balance-box{position:relative; background:linear-gradient(155deg,#233761 0%,#1B2A4A 62%); color:#fff; border-radius:22px; padding:14px 18px 16px; box-shadow:var(--shadow); overflow:hidden;}
 .balance-label{font-size:12px; opacity:.72; font-weight:800; letter-spacing:.05em;}
 .balance-num{font-size:41px; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.12; white-space:nowrap;}
 .balance-num span{font-size:21px; font-weight:800; margin-left:2px; opacity:.85;}
@@ -1174,6 +1173,9 @@ body::after{
       choose(Number(e.key) - 1);
     } else if (S.chosen && (e.key === 'Enter' || e.key === ' ')){
       if (document.activeElement && document.activeElement.classList.contains('choice')) return;
+      if (document.activeElement && document.activeElement.id === 'btn-next') return; // 네이티브 클릭에 맡김
+      e.preventDefault();
+      nextCard();
     }
   });
 
