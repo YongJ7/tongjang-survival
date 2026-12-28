@@ -444,7 +444,7 @@ body::after{
     <div class="result-head">
       <span class="badge-soft" id="result-date">12월 28일 도전 결과</span>
       <div class="grade-badge" id="result-emoji" aria-hidden="true">🛡️</div>
-      <h2 class="grade-name" id="result-grade">텅장 방어대</h2>
+      <h2 class="grade-name" id="result-grade">아슬아슬 생존</h2>
       <p class="grade-line" id="result-gradeline">평범한 직장인의 하루</p>
     </div>
 
@@ -495,11 +495,11 @@ body::after{
 
   // 등급 컷 (최종 잔고 기준)
   var GRADES = [
-    {min:210000, name:'강철 통장',    emoji:'🏆', line:'유혹 앞에서 흔들림이 없었다', range:'210,000원 이상'},
-    {min:150000, name:'월급 지킴이',  emoji:'😇', line:'유혹을 꽤 잘 이겼다',        range:'150,000 ~ 209,999원'},
-    {min:90000,  name:'텅장 방어대',  emoji:'🛡️', line:'평범한 직장인의 하루',        range:'90,000 ~ 149,999원'},
-    {min:30000,  name:'간신히 생존',  emoji:'🥲', line:'월급날이 코앞이었다',          range:'30,000 ~ 89,999원'},
-    {min:0,      name:'텅장 전설',    emoji:'💸', line:'통장이 텅 비었다. 다음 주엔 다를 거야', range:'30,000원 미만'}
+    {min:210000, name:'철벽 통장 마스터', emoji:'🏆', line:'유혹 앞에서 통장이 꿈쩍도 안 했다', range:'210,000원 이상'},
+    {min:150000, name:'알뜰 방어 성공',   emoji:'💪', line:'유혹을 꽤 잘 막아냈다',          range:'150,000 ~ 209,999원'},
+    {min:90000,  name:'아슬아슬 생존',     emoji:'😅', line:'평범한 직장인의 하루',          range:'90,000 ~ 149,999원'},
+    {min:30000,  name:'위태로운 월말',     emoji:'🥲', line:'월급날이 코앞이었다',            range:'30,000 ~ 89,999원'},
+    {min:0,      name:'텅장 직행',         emoji:'💸', line:'통장이 텅장으로 직행했다. 다음 달엔 다를 거야', range:'30,000원 미만'}
   ];
 
   var ALL_CARDS = JSON.parse(document.getElementById('cards-json').textContent);
@@ -945,7 +945,7 @@ body::after{
     GRADES.forEach(function(g, i){
       var li = document.createElement('li');
       li.className = 'tier-row' + (i === R.gradeIndex ? ' current' : '');
-      li.innerHTML = '<span>' + g.emoji + ' ' + g.name + (i === R.gradeIndex ? '<em>지금 여기</em>' : '') + '</span><span class="tier-range">' + g.range + '</span>';
+      li.innerHTML = '<span>' + g.emoji + ' ' + g.name + (i === R.gradeIndex ? '<em>지금</em>' : '') + '</span><span class="tier-range">' + g.range + '</span>';
       tiers.appendChild(li);
     });
 
