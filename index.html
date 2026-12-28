@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>텅장 서바이벌 — 월급날까지 7일</title>
+<meta name="description" content="월급날까지 7일, 통장에 30만 원. 아침·저녁으로 찾아오는 14장의 유혹 카드를 2택1로 버티는 3분 웹 게임.">
+<link rel="canonical" href="https://yongj7.github.io/tongjang-survival/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="텅장 서바이벌">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="텅장 서바이벌 — 월급날까지 7일">
+<meta property="og:description" content="월급날까지 7일, 통장에 30만 원. 오늘도 찾아오는 유혹을 골라 버티는 3분 웹 게임. 오늘의 카드는 매일 바뀝니다.">
+<meta property="og:url" content="https://yongj7.github.io/tongjang-survival/">
+<meta property="og:image" content="https://yongj7.github.io/tongjang-survival/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="걱정하는 지갑 캐릭터와 커피·치킨·택시·위스키 같은 유혹 카드 일러스트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="텅장 서바이벌 — 월급날까지 7일">
+<meta name="twitter:description" content="월급날까지 7일, 통장에 30만 원. 오늘도 찾아오는 유혹을 골라 버티는 3분 웹 게임.">
+<meta name="twitter:image" content="https://yongj7.github.io/tongjang-survival/og-image.png">
+<meta name="theme-color" content="#FFF6E3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%9B%3C/text%3E%3C/svg%3E">
+<script type="application/json" id="cards-json">
+[
+{"id":"coffee","slot":"am","time":"아침","emoji":"☕","tag":"출근길","title":"출근길, 눈이 안 떠진다","desc":"어제도 야근이었다. 회사 가는 길, 카페에서 풍기는 원두 향이 코를 찌른다.","choices":[
+ {"label":"편의점 아메리카노로 각성","cost":1500,"result":"1,500원의 깔끔한 각성. 오늘도 무사히 출근이다.","save":"카페 라떼 대신 편의점 커피"},
+ {"label":"카페 라떼 한 잔 (시럽 추가)","cost":4800,"result":"라떼는 사랑이지만… 4,800원은 사랑이 조금 비싸다."}]},
+{"id":"lunch","slot":"am","time":"점심","emoji":"🍱","tag":"점심","title":"점심 뭐 먹지?","desc":"동기 단체방에 “오늘 점심 같이?” 메시지가 떴다. 메뉴는 회사 앞 맛집이다.","choices":[
+ {"label":"김밥 한 줄로 조용히","cost":4500,"result":"김밥은 배신하지 않는다. 4,500원의 평화.","save":"팀 점심 대신 김밥"},
+ {"label":"팀 점심 회식에 합류","cost":18000,"result":"맛있긴 했는데… 오늘도 내 지갑이 같이 밥을 먹었다."}]},
+{"id":"coupang","slot":"am","time":"오전","emoji":"📦","tag":"오전","title":"쿠팡 장바구니, 무료배송까지 2,100원","desc":"장바구니에 27,900원어치가 담겨 있다. “2,100원만 더 담으면 무료배송”이라고 속삭인다.","choices":[
+ {"label":"장바구니를 닫는다","cost":0,"result":"필요한 게 아니라 눈에 들어온 것뿐. 잘 참았다.","save":"쿠팡 무료배송 충동구매"},
+ {"label":"2,100원 더 담아 무료배송 결제","cost":29900,"result":"배송비 아꼈으니 이득… 이라고 생각하기로 했다."}]},
+{"id":"sub","slot":"am","time":"아침","emoji":"🔄","tag":"아침","title":"정기결제 3개가 오늘 빠진다","desc":"정리해 둔 구독 결제일이 왔다. OTT 2개, 음악 1개. 이번 달도 그대로 갈까?","choices":[
+ {"label":"안 보는 OTT 하나 해지","cost":21390,"result":"해지 버튼 한 번에 14,900원 절약. 막상 해지하니 후련하다.","save":"안 보는 OTT 구독 해지"},
+ {"label":"그대로 둔다 (3개)","cost":36290,"result":"결제 문자가 세 통. 늘 보던 것도 다시 보면 재밌겠지."}]},
+{"id":"special","slot":"am","time":"오전","emoji":"🎓","tag":"오전","title":"“재테크 특강 9,900원” 광고","desc":"인스타를 넘기는데 “월급의 절반은 여기서 나옵니다”라는 광고가 떴다.","choices":[
+ {"label":"무시하고 넘긴다","cost":0,"result":"광고보다 내 통장을 먼저 믿기로 했다.","save":"재테크 특강 광고"},
+ {"label":"일단 결제하고 본다","cost":9900,"result":"9,900원짜리 희망. 내용은 다음 주에 보겠지."}]},
+{"id":"conven","slot":"am","time":"아침","emoji":"🍙","tag":"아침","title":"편의점 3+1 행사","desc":"출근길 편의점. 먹고 싶은 삼각김밥 앞에 “3개 사면 1개 더” 팻말이 붙어 있다.","choices":[
+ {"label":"지나간다","cost":0,"result":"오늘은 점심도 먹어야 하니까. 잘 참았다.","save":"편의점 3+1 행사"},
+ {"label":"세 개+하나 챙긴다","cost":6000,"result":"이득이다… 늘 그렇듯 먹는 건 두 개고 나머지는 밤에 처분한다."}]},
+{"id":"taxi_am","slot":"am","time":"출근길","emoji":"🚕","tag":"출근길","title":"늦잠! 10분 늦었다","desc":"알람을 세 번 끄고 일어났다. 택시를 타면 딱 안 지각인데…","choices":[
+ {"label":"뛰어서 버스","cost":1500,"result":"숨은 찼지만 지각은 면했다. 12,500원이 아깝지 않다.","save":"택시 대신 버스"},
+ {"label":"택시 타고 간다","cost":14000,"result":"택시는 빠르고, 요금은 아프다. 회의엔 늦지 않았다."}]},
+{"id":"shoes","slot":"am","time":"새벽","emoji":"👟","tag":"새벽","title":"새벽에 담아둔 러닝화 특가","desc":"어젯밤 장바구니에 담아둔 러닝화가 오전 10시까지 한정 특가다.","choices":[
+ {"label":"삭제하고 잠시 후회한다","cost":0,"result":"러닝화는 다음 주에도 특가일 것이다.","save":"러닝화 충동구매"},
+ {"label":"오늘만 특가, 결제","cost":79000,"result":"새 신발을 신으면 달리기를 시작할 것 같다… 아직 책상만 빛난다."}]},
+{"id":"breakfast","slot":"am","time":"아침","emoji":"🥪","tag":"아침","title":"아침을 걸렀다","desc":"냉장고에 계란도 빵도 없다. 출근길에 뭐라도 챙겨 먹어야 한다.","choices":[
+ {"label":"편의점 삼각김밥+커피","cost":3200,"result":"간단하지만 든든하다. 출근길의 현명함.","save":"브런치 카페 대신 편의점 아침"},
+ {"label":"브런치 카페 샌드위치 세트","cost":9800,"result":"눈이 즐겁고 입이 즐겁고, 통장은 조금 슬펐다."}]},
+{"id":"phone","slot":"am","time":"아침","emoji":"📱","tag":"아침","title":"통신비 자동이체일","desc":"핸드폰 요금이 오늘 빠진다. 그대로 낼 수도 있고, 알뜰 요금제로 바꾸면 꽤 줄어든다. 바꾸는 데 2분이면 된다.","choices":[
+ {"label":"그대로 둔다","cost":48000,"result":"귀찮아서 그대로 냈다. 내일도 아마 그럴 것 같다."},
+ {"label":"앱으로 알뜰 요금제 변경","cost":29000,"result":"2분 투자로 19,000원 절약. 생각보다 간단했다.","save":"통신비 알뜰 요금제 변경"}]},
+{"id":"meeting","slot":"am","time":"오전","emoji":"☕","tag":"오전","title":"회의 전, “커피 한 잔씩 들고 갈 분?”","desc":"곧 회의인데 팀 동료가 테이크아웃 커피를 사러 간다고 한다. 다섯 명이면 한 잔씩 돌아간다.","choices":[
+ {"label":"물 한 잔 챙긴다","cost":0,"result":"회의실 정수기 물도 괜찮다. 나만 빼고 사 온다 해도 괜찮다.","save":"동료 커피 선결제"},
+ {"label":"팀 커피 5잔 선결제","cost":21200,"result":"나까지 다섯 잔… 선의의 가격이 꽤 세다."}]},
+{"id":"salad","slot":"am","time":"점심","emoji":"🥗","tag":"점심","title":"점심은 다이어트 샐러드?","desc":"어제 다이어트를 선언했다. 샐러드 전문점은 부담되고, 편의점 도시락은 든든하다.","choices":[
+ {"label":"편의점 도시락으로 타협","cost":5500,"result":"도시락부터 시작해도 다이어트다.","save":"샐러드 대신 편의점 도시락"},
+ {"label":"샐러드+단백질 쉐이크","cost":19000,"result":"건강은 비싸다. 오늘의 나는 소중하니까."}]},
+{"id":"webtoon","slot":"am","time":"출근길","emoji":"📲","tag":"출근길","title":"출근 지하철, 웹툰 쿠키가 딸린다","desc":"재밌는 웹툰이 완결됐다. 무료 회차는 이미 다 봤고, 최신화는 쿠키로 연다.","choices":[
+ {"label":"무료 회차만 보고 참는다","cost":0,"result":"스포당할 수는 있지만 지갑은 안전하다.","save":"웹툰 최신화 쿠키"},
+ {"label":"최신화 쿠키 결제","cost":1800,"result":"1,800원으로 스포 면역. 그 정도는… 괜찮을까?"}]},
+{"id":"bubbletea","slot":"am","time":"오전","emoji":"🧋","tag":"오전","title":"동료가 “같이 버블티 시킬래?”","desc":"오전 11시, 카톡에 버블티 배달 링크가 왔다. 배달비는 반씩 부담이란다.","choices":[
+ {"label":"“난 다음에” 하고 물","cost":0,"result":"물은 공짜, 버블티는 달콤. 오늘은 물이 더 달콤하다.","save":"버블티 배달"},
+ {"label":"흑당 버블티+배달비","cost":6800,"result":"빨대 꽂으면 기분이 달라진다. 잔고도 달라진다."}]},
+{"id":"gym","slot":"am","time":"아침","emoji":"🏋️","tag":"아침","title":"헬스장 “3개월 15% 할인, 오늘까지”","desc":"문자가 왔다. 벌써 두 달째 안 갔다. 이번엔 진짜 다닐 것 같은 기분이 든다.","choices":[
+ {"label":"안 간다, 결제 안 한다","cost":0,"result":"안 가는 헬스장에 돈 낼 이유는 없다. 진짜 가고 싶으면 한 달만.","save":"안 가는 헬스장 3개월권"},
+ {"label":"3개월 끊으면 이번엔 진짜 간다","cost":149000,"result":"의욕은 15% 할인이었다. 이번엔 다니겠지… 아마."}]},
+{"id":"sale","slot":"am","time":"오전","emoji":"👞","tag":"오전","title":"회사 앞 매장 “시즌오프 최대 70%”","desc":"출근길에 현수막이 눈에 들어온다. 발에 맞는 로퍼가 하나 보인다.","choices":[
+ {"label":"빠르게 지나간다","cost":0,"result":"70% 할인은 30%는 써야 한다는 뜻. 잘 피했다.","save":"시즌오프 구두"},
+ {"label":"로퍼 한 켤레","cost":54000,"result":"할인은 이겼다. 통장이 졌을 뿐."}]},
+{"id":"music","slot":"am","time":"오전","emoji":"🎧","tag":"오전","title":"새 음악 앱 “첫 달 무료” 배너","desc":"출근길에 음악을 들으려니 배너가 뜬다. 첫 달 무료, 다음 달부터 자동결제란다. 이미 쓰는 앱이 하나 더 있다.","choices":[
+ {"label":"이미 있는 앱으로 듣는다","cost":0,"result":"새 구독을 늘리지 않았다. 오늘의 작은 승리.","save":"새 음악 앱 구독"},
+ {"label":"무료 체험 시작 (다음 달 11,000원)","cost":11000,"result":"무료는 한 달뿐. 결제는 알아서 시작된다."}]},
+{"id":"kookbap","slot":"am","time":"아침","emoji":"🍲","tag":"아침","title":"어제 반찬 vs 출근길 국밥","desc":"아침부터 속이 허하다. 회사 근처 국밥집 불빛이 유난히 밝다.","choices":[
+ {"label":"어제 반찬으로 아침 챙긴다","cost":0,"result":"전자레인지 2분이면 든든한 아침.","save":"아침 국밥"},
+ {"label":"들어가서 국밥 (수육 추가)","cost":13000,"result":"든든하다. 오전 내내 배가 부르다."}]},
+{"id":"coupon","slot":"am","time":"점심","emoji":"🛒","tag":"점심","title":"점심시간 쇼핑 앱 알림 폭탄","desc":"점심시간마다 쇼핑 앱이 “장바구니 쿠폰 3,000원” 알림을 보낸다.","choices":[
+ {"label":"알림 끄고 넘긴다","cost":0,"result":"알림을 꺼 버리니 지갑이 편안해졌다.","save":"쇼핑 앱 쿠폰 유혹"},
+ {"label":"쿠폰 쓰러 결제","cost":32000,"result":"3,000원 쿠폰 받고 32,000원을 썼다."}]},
+
+{"id":"taxi_pm","slot":"pm","time":"퇴근길","emoji":"🌧️","tag":"퇴근길","title":"비 오는 퇴근길","desc":"퇴근 시간에 맞춰 비가 쏟아진다. 버스 정류장은 만원이고, 앱엔 택시가 잡힌다.","choices":[
+ {"label":"우산 꺼내고 버스","cost":1500,"result":"신발은 좀 젖었지만 12,500원은 안 젖었다.","save":"비 오는 날 택시 대신 버스"},
+ {"label":"택시 한 대 잡는다","cost":14000,"result":"빗속에서 잡은 택시는 로또처럼 느껴졌다. 요금은 로또 같진 않지만."}]},
+{"id":"chicken","slot":"pm","time":"밤","emoji":"🍗","tag":"밤","title":"배달 앱 알림: 치킨 1+1","desc":"소파에 누운 순간 배달 앱이 울린다. “오늘만 치킨 1+1”이라고 한다.","choices":[
+ {"label":"냉장고 계란밥","cost":0,"result":"계란 두 개, 간장 한 스푼. 생각보다 맛있다.","save":"치킨 1+1"},
+ {"label":"치킨 1+1 주문","cost":25000,"result":"한 마리 먹고 한 마리는 냉장고. 내일도 이어지는 행복(?)"}]},
+{"id":"pizza","slot":"pm","time":"밤","emoji":"🍕","tag":"밤","title":"드라마 보다 피자 광고","desc":"드라마 클라이맥스 직전, 화면에 치즈가 쭉 늘어나는 광고가 나온다. 배에서 꾸륵 소리가 난다.","choices":[
+ {"label":"참고 물 한 잔","cost":0,"result":"광고가 끝나니 배고픔도 끝났다.","save":"심야 배달 피자"},
+ {"label":"배달 피자 한 판","cost":23000,"result":"엔딩 크레딧과 함께 피자 한 판이 사라졌다."}]},
+{"id":"fee","slot":"pm","time":"저녁","emoji":"💬","tag":"저녁","title":"동기 모임 회비 카톡","desc":"동기 단체방에 “이번 달 모임 회비 30,000원” 안내가 떴다. 이번 달은 한 번도 못 갔다.","choices":[
+ {"label":"다음에 가기로 하고 패스","cost":0,"result":"못 간 모임에 회비를 낼 순 없다.","save":"못 간 모임 회비"},
+ {"label":"일단 내고 본다","cost":30000,"result":"낸 회비는 아깝고, 모임은 다음 달에나."}]},
+{"id":"whisky","slot":"pm","time":"밤","emoji":"🥃","tag":"밤","title":"친구가 보낸 위스키 할인 링크","desc":"친구: “이거 평소 가격에서 40% 빠졌다. 이번엔 진짜 가성비다.” 위시리스트에 있던 그 녀석.","choices":[
+ {"label":"위시리스트에만 저장","cost":0,"result":"할인은 또 올 것이다. 위시리스트는 오늘도 안전하다.","save":"위스키 할인 구매"},
+ {"label":"산다 (할인가 결제)","cost":89100,"result":"병은 완벽하다. 통장이 그만큼 투명해졌다."}]},
+{"id":"party2","slot":"pm","time":"밤","emoji":"🎤","tag":"밤","title":"동기들이 “2차 가자!”","desc":"저녁 식사 후 단체방이 들썩인다. 오늘 하루도 수고했으니 한 번쯤은.","choices":[
+ {"label":"오늘은 여기서 귀가","cost":0,"result":"버스 안에서도 즐거운 기분은 이어졌다.","save":"노래방 2차"},
+ {"label":"2차 노래방 합류","cost":15000,"result":"목은 쉬었고, 계산서는 15,000원이었다."}]},
+{"id":"tteok","slot":"pm","time":"밤","emoji":"🍢","tag":"밤","title":"야식 배달 떡볶이","desc":"유튜브에서 매운 떡볶이 먹방을 봤다. 입안에 침이 고인다.","choices":[
+ {"label":"집 라면으로 버틴다","cost":1000,"result":"라면도 충분히 맛있다. 17,500원을 더 쓰지 않았다.","save":"야식 떡볶이 배달"},
+ {"label":"떡볶이+튀김 배달","cost":18500,"result":"매콤달콤, 배달비 포함. 행복은 18,500원."}]},
+{"id":"icecream","slot":"pm","time":"저녁","emoji":"🍺","tag":"저녁","title":"퇴근길 편의점 한 바퀴","desc":"집 가는 길 편의점. 냉장고 앞에서 수입 맥주 한 캔과 아이스크림이 눈에 들어온다.","choices":[
+ {"label":"그냥 지나간다","cost":0,"result":"오늘은 물이 제일 시원하다.","save":"편의점 맥주+아이스크림"},
+ {"label":"맥주+아이스크림","cost":7800,"result":"하루의 끝에 주는 작은 선물. 통장이 조금 울었다."}]},
+{"id":"ott","slot":"pm","time":"저녁","emoji":"📺","tag":"저녁","title":"OTT 신작 공개 D-day","desc":"기다리던 드라마가 오늘 공개됐다. 근데 내가 안 쓰는 OTT에서만 볼 수 있다. 한 달 17,000원이란다.","choices":[
+ {"label":"스포 안 보며 기다린다","cost":0,"result":"한 달 뒤면 볼 수 있다. 그때까지 스포는 차단.","save":"OTT 신작 구독"},
+ {"label":"한 달만 결제한다","cost":17000,"result":"정주행하니 새벽 2시. 내일 아침이 걱정된다."}]},
+{"id":"earbuds","slot":"pm","time":"밤","emoji":"🎧","tag":"밤","title":"인터넷 타임딜: 무선이어폰 반값","desc":"자기 전 스마트폰을 보다 “오늘만 반값” 배너를 눌렀다. 지금 쓰는 이어폰도 멀쩡하긴 하다.","choices":[
+ {"label":"앱 종료하고 잔다","cost":0,"result":"눈을 감으니 특가도 눈 감았다.","save":"무선이어폰 타임딜"},
+ {"label":"반값 결제","cost":59000,"result":"아침에 물건이 오고, 통장이 가벼워진다."}]},
+{"id":"dessert","slot":"pm","time":"저녁","emoji":"🧁","tag":"야근","title":"야근 중 “디저트 같이 시킬 분?”","desc":"야근하는 동료들이 디저트 배달을 시킨다고 한다. 배달비는 각자 부담이란다.","choices":[
+ {"label":"물 마시며 버틴다","cost":0,"result":"일할 땐 물도 달게 느껴진다.","save":"야근 디저트 배달"},
+ {"label":"티라미수 한 조각","cost":8900,"result":"당 충전 완료. 야근의 유일한 낙."}]},
+{"id":"timesale","slot":"pm","time":"밤","emoji":"🛍️","tag":"밤","title":"자정 임박 타임세일","desc":"자기 전에 보는 쇼핑 앱. “3시간 한정” 카운트다운이 반짝인다. 홈캠이 눈에 들어온다.","choices":[
+ {"label":"폰 멀리 두고 잔다","cost":0,"result":"자면 살 수 없다. 오늘의 규칙.","save":"자정 타임세일"},
+ {"label":"타임세일 결제 (홈캠)","cost":49000,"result":"쓸모는 다음 달에 알게 될 것이다."}]},
+{"id":"hoesik2","slot":"pm","time":"저녁","emoji":"🍻","tag":"회식","title":"회식 1차 끝, 2차 분위기","desc":"과장님이 “1차는 내가 쏜다”고 했다. 1차가 끝나고 다들 일어선다. 2차는 N분의 1이란다.","choices":[
+ {"label":"여기서 귀가","cost":0,"result":"내일 아침의 나에게 칭찬해 주었다.","save":"회식 2차"},
+ {"label":"2차까지 합류","cost":12000,"result":"분위기는 좋았고, 계산서는 12,000원이었다."}]},
+{"id":"skincare","slot":"pm","time":"밤","emoji":"🧴","tag":"밤","title":"세일 알림: 수분크림 1+1","desc":"세안하고 나오니 화장품 앱 알림이 왔다. “쓰던 크림 1+1, 오늘까지.” 지금 쓰는 건 반쯤 남았다.","choices":[
+ {"label":"다 쓰면 그때 산다","cost":0,"result":"알림을 지웠다. 반쯤 남은 크림이 고맙다.","save":"화장품 1+1"},
+ {"label":"1+1 결제","cost":25900,"result":"덕분에 다음 두 달은 든든하다."}]},
+{"id":"videoapp","slot":"pm","time":"저녁","emoji":"🎬","tag":"저녁","title":"영상 편집 앱 “첫 달 무료”","desc":"쇼츠를 만들어 보고 싶어 앱을 깔았다. 워터마크를 지우려면 월 9,900원이란다.","choices":[
+ {"label":"워터마크와 함께 쓴다","cost":0,"result":"워터마크 위에 자막 얹으면 그만이다.","save":"영상 편집 앱 구독"},
+ {"label":"Pro 결제 (월 9,900원)","cost":9900,"result":"워터마크 없는 영상. 아직 조회수는 0."}]},
+{"id":"gamepass","slot":"pm","time":"밤","emoji":"🎮","tag":"밤","title":"기다리던 게임 시즌 패스","desc":"주말에나 할 시간이 있는데, 스킬 스킨이 벌써 지갑을 흔든다.","choices":[
+ {"label":"패스는 다음 시즌에","cost":0,"result":"주말엔 눈치 보며 하기로. 패스는 버텼다.","save":"게임 시즌 패스"},
+ {"label":"시즌 패스 결제","cost":21000,"result":"스킨은 멋지다. 근데 쓸 시간은 아직 없다."}]},
+{"id":"finale","slot":"pm","time":"밤","emoji":"🎆","tag":"월급날 전날","title":"내일이 월급날! 오늘 밤 파티?","desc":"드디어 내일이 월급날. 친구들이 “고생했다, 오늘 한 잔!”이라고 부른다. 통장엔 아직 내 돈이 남아 있다.","choices":[
+ {"label":"집에서 월급날 기다리기","cost":0,"result":"내일 아침 통장을 가장 빨리 보고 싶었다.","save":"월급날 전날 파티"},
+ {"label":"파티 합류","cost":20000,"result":"내일 월급이 들어와도 오늘은 오늘이다. 좋은 밤이었다."}]}
+]
+</script>
+<style>
+:root{
+  --cream:#FFF6E3; --cream-2:#FFEDC2; --paper:#FFFFFF; --paper-2:#FFFCF3;
+  --navy:#1B2A4A; --navy-2:#2B3E68; --navy-soft:#5E6E8F; --navy-deep:#0E1830;
+  --yellow:#FFC93C; --yellow-2:#FFD968; --yellow-deep:#D89B00;
+  --coral:#FF6B57; --coral-soft:#FFE7E2; --coral-deep:#D8432D;
+  --green:#12936E; --green-soft:#DDF5EC;
+  --line:#ECDFC2; --shadow:0 18px 40px -20px rgba(27,42,74,.38);
+  --radius:26px;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  background:var(--cream); color:var(--navy); min-height:100dvh;
+  -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:radial-gradient(rgba(27,42,74,.075) 1.2px, transparent 1.2px);
+  background-size:22px 22px;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(640px 420px at 90% -6%, rgba(255,201,60,.48), transparent 70%),
+    radial-gradient(540px 440px at -12% 104%, rgba(255,201,60,.32), transparent 70%);
+}
+.app{position:relative; z-index:1; width:100%; max-width:520px; margin:0 auto; padding:16px 16px 36px; min-height:100dvh; display:flex; flex-direction:column;}
+.screen{display:none; flex-direction:column; gap:14px;}
+.screen.active{display:flex; animation:screenIn .32s ease both;}
+
+@keyframes screenIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+@keyframes pop{0%{transform:scale(.6); opacity:0;} 70%{transform:scale(1.08); opacity:1;} 100%{transform:scale(1); opacity:1;}}
+@keyframes cardIn{from{opacity:0; transform:translateX(26px) rotate(1.2deg);} to{opacity:1; transform:none;}}
+@keyframes cardOut{to{opacity:0; transform:translateX(-30px) rotate(-1.5deg);}}
+@keyframes chipIn{0%{opacity:0; transform:translateY(6px) scale(.9);} 100%{opacity:1; transform:none;}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:18px; padding:15px 18px; font:inherit; font-weight:900; font-size:16px;
+  cursor:pointer; transition:transform .12s ease, box-shadow .12s ease, background .15s, opacity .15s;
+  user-select:none; color:var(--navy); background:#fff;
+}
+.btn:focus-visible{outline:3px solid var(--navy); outline-offset:3px;}
+.btn-primary{background:var(--yellow); color:var(--navy); box-shadow:0 6px 0 var(--yellow-deep);}
+.btn-primary:hover{background:var(--yellow-2);}
+.btn-primary:active{transform:translateY(4px); box-shadow:0 2px 0 var(--yellow-deep);}
+.btn-navy{background:var(--navy); color:#fff; box-shadow:0 6px 0 var(--navy-deep);}
+.btn-navy:active{transform:translateY(4px); box-shadow:0 2px 0 var(--navy-deep);}
+.btn-ghost{background:#fff; border:2px solid var(--line); color:var(--navy);}
+.btn-ghost:hover{border-color:var(--navy);}
+.btn-ghost:active{transform:translateY(2px);}
+.btn-xl{width:100%; padding:18px 20px; font-size:19px; border-radius:20px;}
+.btn-block{width:100%;}
+
+/* ---------- cards ---------- */
+.card{background:var(--paper); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); border:1px solid rgba(27,42,74,.05);}
+.footnote{margin:4px 0 0; text-align:center; font-size:12px; color:var(--navy-soft); font-weight:600; line-height:1.6;}
+.badge-soft{display:inline-flex; align-items:center; gap:6px; align-self:center; background:#fff; border:1.5px solid var(--line); color:var(--navy-2); font-size:13px; font-weight:800; padding:7px 14px; border-radius:999px; box-shadow:0 4px 14px -8px rgba(27,42,74,.35);}
+
+/* ---------- start ---------- */
+#screen-start{gap:14px; padding-top:6px;}
+.hero{margin:0;}
+.hero-img{display:block; width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:24px; box-shadow:var(--shadow); border:3px solid #fff; background:var(--cream-2);}
+.start-head{text-align:center; display:flex; flex-direction:column; gap:6px; margin-top:2px;}
+.start-head h1{margin:0; font-size:42px; line-height:1.08; font-weight:900; letter-spacing:-.035em; color:var(--navy);}
+.start-head h1 .hl{background:linear-gradient(transparent 62%, var(--yellow) 62%); padding:0 3px;}
+.start-head .subtitle{margin:0; font-size:17px; font-weight:800; color:var(--navy-2);}
+.start-head .subtitle b{color:var(--navy); font-weight:900;}
+.start-card{display:flex; flex-direction:column; gap:14px;}
+.start-line{margin:0; font-size:17px; line-height:1.6; font-weight:700;}
+.start-line b{font-weight:900; color:var(--navy); background:linear-gradient(transparent 65%, var(--yellow-2) 65%);}
+.rules{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+.rules li{display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:700; color:var(--navy-2); background:var(--paper-2); border:1.5px solid var(--line); border-radius:14px; padding:10px 12px;}
+.best-record{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--navy); color:#fff; border-radius:16px; padding:12px 14px; font-size:13.5px; font-weight:700;}
+.best-record b{color:var(--yellow-2); font-weight:900;}
+.best-record .best-date{opacity:.7; font-size:12px;}
+
+/* ---------- game hud ---------- */
+#screen-game{gap:12px;}
+.hud{display:flex; flex-direction:column; gap:10px;}
+.hud-top{display:flex; justify-content:space-between; align-items:center;}
+.pill{font-size:13px; font-weight:900; padding:6px 12px; border-radius:999px; background:#fff; border:1.5px solid var(--line); color:var(--navy-2);}
+.pill-dnum{background:var(--yellow); border-color:transparent; color:var(--navy);}
+.balance-box{position:relative; background:var(--navy); color:#fff; border-radius:22px; padding:14px 18px 16px; box-shadow:var(--shadow); overflow:hidden;}
+.balance-box::after{content:""; position:absolute; right:-30px; top:-40px; width:150px; height:150px; border-radius:50%; background:rgba(255,201,60,.14); pointer-events:none;}
+.balance-label{font-size:12px; opacity:.72; font-weight:800; letter-spacing:.05em;}
+.balance-num{font-size:41px; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.12; white-space:nowrap;}
+.balance-num span{font-size:21px; font-weight:800; margin-left:2px; opacity:.85;}
+.delta-chip{position:absolute; right:14px; top:12px; font-weight:900; font-size:14px; padding:5px 10px; border-radius:999px; animation:pop .32s cubic-bezier(.34,1.56,.64,1) both; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.delta-chip.spend{background:var(--coral); color:#fff;}
+.delta-chip.save{background:#2BD4A2; color:#0B3B2E;}
+.gauge{margin-top:11px; height:11px; border-radius:999px; background:rgba(255,255,255,.16); overflow:hidden; position:relative;}
+.gauge-fill{height:100%; width:100%; border-radius:999px; background:linear-gradient(90deg,#FFC93C,#FFE08A); transition:width .75s cubic-bezier(.22,1,.36,1), background .3s;}
+.gauge-fill.mid{background:linear-gradient(90deg,#FFA94D,#FFC93C);}
+.gauge-fill.low{background:linear-gradient(90deg,#FF6B57,#FF9A6B);}
+.segments{display:flex; gap:4px;}
+.seg{flex:1; height:6px; border-radius:99px; background:rgba(27,42,74,.12); transition:background .3s;}
+.seg.done{background:var(--navy);}
+.seg.now{background:var(--yellow); box-shadow:0 0 0 2px rgba(255,201,60,.35);}
+
+/* ---------- scene card ---------- */
+.scene-card{display:flex; flex-direction:column; gap:11px; animation:cardIn .34s cubic-bezier(.22,1,.36,1) both;}
+.scene-card.out{animation:cardOut .2s ease both;}
+.scene-meta{display:flex; justify-content:space-between; align-items:center;}
+.chip-tag{background:var(--cream-2); color:var(--navy); font-weight:900; font-size:13px; padding:5px 11px; border-radius:999px;}
+.scene-step{font-size:12.5px; color:var(--navy-soft); font-weight:800; font-variant-numeric:tabular-nums;}
+.scene-title{font-size:23px; font-weight:900; letter-spacing:-.025em; margin:2px 0 0; line-height:1.28;}
+.scene-desc{font-size:15px; line-height:1.62; color:var(--navy-soft); margin:0; font-weight:600;}
+.choices{display:flex; flex-direction:column; gap:10px; margin-top:4px;}
+.choice{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left;
+  padding:15px 14px; border-radius:18px; border:2px solid var(--line); background:var(--paper-2);
+  font:inherit; font-weight:800; font-size:16px; color:var(--navy); cursor:pointer; line-height:1.35;
+  transition:transform .12s, border-color .15s, background .15s, box-shadow .15s, opacity .2s;
+}
+.choice:hover:not(:disabled){border-color:var(--navy); background:#fff; transform:translateY(-2px); box-shadow:0 8px 18px -12px rgba(27,42,74,.5);}
+.choice:active:not(:disabled){transform:translateY(1px);}
+.choice:focus-visible{outline:3px solid var(--navy); outline-offset:2px;}
+.choice .choice-label{display:flex; align-items:center; gap:10px; min-width:0;}
+.choice .choice-key{flex:none; width:26px; height:26px; border-radius:9px; background:var(--navy); color:#fff; font-size:13px; display:grid; place-items:center; font-weight:900;}
+.choice .choice-cost{flex:none; font-size:13.5px; font-weight:900; font-variant-numeric:tabular-nums; padding:4px 9px; border-radius:999px; background:var(--cream-2); color:var(--navy-soft); white-space:nowrap;}
+.choice:disabled{cursor:default;}
+.choice.chosen{border-color:var(--navy); background:#fff; box-shadow:0 0 0 3px rgba(255,201,60,.6); transform:translateY(-2px);}
+.choice.chosen .choice-cost.paid{background:var(--coral-soft); color:var(--coral-deep);}
+.choice.chosen .choice-cost.free{background:var(--green-soft); color:var(--green);}
+.choice.dim{opacity:.48;}
+.hint{margin:0; text-align:center; font-size:12.5px; font-weight:700; color:var(--navy-soft);}
+.feedback{margin-top:2px; padding:14px; border-radius:18px; background:var(--cream); border:1.5px dashed #E6D3A4; display:flex; flex-direction:column; gap:10px; animation:chipIn .28s ease both;}
+.feedback-line{margin:0; font-size:15px; font-weight:800; line-height:1.55;}
+.feedback-saved{align-self:flex-start; font-size:13px; font-weight:900; padding:5px 11px; border-radius:999px; background:var(--green-soft); color:var(--green); font-variant-numeric:tabular-nums;}
+.feedback-saved.spent{background:var(--coral-soft); color:var(--coral-deep);}
+.btn-next{width:100%;}
+
+/* ---------- result ---------- */
+#screen-result{gap:14px;}
+.result-head{display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; padding-top:4px;}
+.grade-badge{width:112px; height:112px; border-radius:50%; background:var(--yellow); display:grid; place-items:center; font-size:60px; margin:4px auto 2px; box-shadow:0 9px 0 var(--yellow-deep), var(--shadow); animation:pop .5s cubic-bezier(.34,1.56,.64,1) both;}
+.grade-name{font-size:34px; font-weight:900; letter-spacing:-.03em; line-height:1.15;}
+.grade-line{margin:0; font-size:15px; font-weight:700; color:var(--navy-2);}
+.result-card{display:flex; flex-direction:column; gap:6px; text-align:center;}
+.result-balance-label{font-size:13px; font-weight:800; color:var(--navy-soft); letter-spacing:.02em;}
+.result-balance{font-size:48px; font-weight:900; letter-spacing:-.035em; font-variant-numeric:tabular-nums; line-height:1.15; color:var(--navy);}
+.result-balance span{font-size:24px; font-weight:800; margin-left:2px; opacity:.85;}
+.result-balance.bankrupt{color:var(--coral-deep);}
+.result-sub{font-size:14px; font-weight:700; color:var(--navy-soft); margin:0;}
+.tier-list{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:6px; text-align:left;}
+.tier-row{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 12px; border-radius:13px; font-size:14px; font-weight:800; color:var(--navy-soft); background:#FFFBF0; border:1.5px solid transparent;}
+.tier-row.current{background:var(--navy); color:#fff; box-shadow:0 4px 0 var(--navy-deep);}
+.tier-row.current .tier-range{color:var(--yellow-2);}
+.tier-range{font-variant-numeric:tabular-nums; font-weight:700; opacity:.85; white-space:nowrap; font-size:12.5px;}
+.tier-row em{font-style:normal; font-size:11px; background:var(--yellow); color:var(--navy); padding:2px 7px; border-radius:99px; font-weight:900; margin-left:5px; white-space:nowrap;}
+
+.saved-card{display:flex; flex-direction:column; gap:10px;}
+.saved-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+.saved-head h3{margin:0; font-size:17px; font-weight:900; letter-spacing:-.01em;}
+.saved-total{font-size:22px; font-weight:900; color:var(--green); font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
+.saved-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; max-height:290px; overflow-y:auto;}
+.saved-list li{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 4px; border-bottom:1px dashed var(--line); font-size:14.5px; font-weight:700;}
+.saved-list li:last-child{border-bottom:0;}
+.saved-item{display:flex; align-items:center; gap:8px; min-width:0;}
+.saved-emoji{font-size:17px; flex:none;}
+.saved-amt{flex:none; font-weight:900; color:var(--green); font-variant-numeric:tabular-nums;}
+.saved-empty{margin:0; font-size:14px; font-weight:700; color:var(--navy-soft); line-height:1.55;}
+.spent-line{font-size:13px; font-weight:800; color:var(--navy-soft); background:var(--cream); border-radius:12px; padding:8px 12px; text-align:center; font-variant-numeric:tabular-nums;}
+
+.share-card{display:flex; flex-direction:column; gap:12px;}
+.share-card h3{margin:0; font-size:17px; font-weight:900;}
+.share-preview{margin:0; background:var(--cream); border:1.5px dashed #E6D3A4; border-radius:14px; padding:12px 14px; font-size:13.5px; line-height:1.65; font-weight:700; color:var(--navy-2); white-space:pre-line;}
+.share-btns{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.share-btns .btn{padding:14px 10px; font-size:15px;}
+.share-meta{display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:700; color:var(--navy-soft); text-align:center;}
+.share-meta b{color:var(--navy); font-weight:900;}
+
+/* ---------- toast & confetti ---------- */
+.toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px); background:var(--navy); color:#fff; font-weight:800; font-size:14px; padding:12px 18px; border-radius:999px; box-shadow:0 12px 30px -10px rgba(27,42,74,.6); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:50; max-width:86vw; text-align:center;}
+.toast.show{opacity:1; transform:translate(-50%, 0);}
+#confetti-layer{position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden;}
+.confetti{position:absolute; top:-24px; width:11px; height:16px; border-radius:3px; opacity:.95; animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg); opacity:.9;}}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  .app{padding-top:26px;}
+  body::before{background-size:26px 26px;}
+}
+@media (max-width:360px){
+  .start-head h1{font-size:36px;}
+  .balance-num{font-size:35px;}
+  .result-balance{font-size:41px;}
+  .scene-title{font-size:21px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important;}
+}
+</style>
+</head>
+<body>
+<div id="confetti-layer" aria-hidden="true"></div>
+<main class="app">
+
+  <!-- ================= START ================= -->
+  <section id="screen-start" class="screen active" aria-labelledby="start-title">
+    <div class="hero">
+      <img class="hero-img" src="og-image.png" width="1200" height="630" alt="걱정하는 지갑 캐릭터 주위로 커피, 치킨, 택시, 위스키, 신용카드가 그려진 유혹 카드들이 떠다니는 일러스트">
+    </div>
+    <div class="start-head">
+      <span class="badge-soft">🎮 3분 웹게임 · 로그인 없음</span>
+      <h1 id="start-title"><span class="hl">텅장 서바이벌</span></h1>
+      <p class="subtitle">월급날까지 7일 · 통장엔 <b>300,000원</b></p>
+    </div>
+    <div class="card start-card">
+      <p class="start-line">월급날까지 <b>7일</b> 남았다.<br>아침·저녁으로 찾아오는 <b>14장의 유혹</b>을<br>2택1로 버텨라.</p>
+      <ul class="rules">
+        <li>💸 고르면 잔고가 줄어든다</li>
+        <li>🛡️ 참으면 그만큼 남는다</li>
+        <li>📅 오늘의 카드는 <b id="start-date">12월 28일</b> 기준 · 자정마다 바뀜</li>
+      </ul>
+      <button id="btn-start" class="btn btn-primary btn-xl" type="button">버티기 시작 →</button>
+      <div id="best-record" class="best-record" hidden></div>
+    </div>
+    <p class="footnote">로그인·광고 없음 · 기록은 이 브라우저에만 저장돼요<br>ⓒ 2026 성용제 · 첫선 — 제1회 AI 창작·메이커 등단전 출품작</p>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="screen-game" class="screen" aria-labelledby="card-title">
+    <header class="hud">
+      <div class="hud-top">
+        <span class="pill pill-day" id="hud-day">Day 1/7 · 아침</span>
+        <span class="pill pill-dnum" id="hud-dnum">D-7</span>
+      </div>
+      <div class="balance-box">
+        <div class="balance-label">통장 잔고</div>
+        <div class="balance-num" id="hud-balance" aria-live="polite">300,000<span>원</span></div>
+        <div class="delta-chip" id="hud-delta" hidden></div>
+        <div class="gauge" aria-hidden="true"><div class="gauge-fill" id="hud-gauge"></div></div>
+      </div>
+      <div class="segments" id="hud-segments" aria-hidden="true"></div>
+    </header>
+
+    <div class="card scene-card" id="scene-card">
+      <div class="scene-meta">
+        <span class="chip-tag" id="card-tag">☕ 출근길</span>
+        <span class="scene-step" id="card-step">1 / 14</span>
+      </div>
+      <h2 class="scene-title" id="card-title"></h2>
+      <p class="scene-desc" id="card-desc"></p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback" hidden>
+        <p class="feedback-line" id="feedback-line"></p>
+        <div class="feedback-saved" id="feedback-saved"></div>
+        <button class="btn btn-primary btn-next" id="btn-next" type="button">다음 카드 →</button>
+      </div>
+      <p class="hint" id="choice-hint">선택하면 얼마가 나가는지 공개돼요 · 키보드 1 / 2</p>
+    </div>
+    <p class="footnote">오늘의 카드 · <span id="game-date">12월 28일</span> · 자정마다 카드가 바뀝니다</p>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="screen-result" class="screen" aria-labelledby="result-title">
+    <div class="result-head">
+      <span class="badge-soft" id="result-date">12월 28일 도전 결과</span>
+      <div class="grade-badge" id="result-emoji" aria-hidden="true">🛡️</div>
+      <h2 class="grade-name" id="result-grade">텅장 방어대</h2>
+      <p class="grade-line" id="result-gradeline">평범한 직장인의 하루</p>
+    </div>
+
+    <div class="card result-card">
+      <div class="result-balance-label" id="result-balance-label">월급날 아침, 남은 잔고</div>
+      <div class="result-balance" id="result-balance">0<span>원</span></div>
+      <p class="result-sub" id="result-sub"></p>
+      <ol class="tier-list" id="result-tiers"></ol>
+    </div>
+
+    <div class="card saved-card">
+      <div class="saved-head">
+        <h3>🛡️ 이번 주에 참은 것</h3>
+        <div class="saved-total" id="saved-total">0원</div>
+      </div>
+      <ul class="saved-list" id="saved-list"></ul>
+      <p class="saved-empty" id="saved-empty" hidden>이번 주엔 참은 게 없어요… 그래도 월급은 옵니다.</p>
+      <div class="spent-line" id="spent-line"></div>
+    </div>
+
+    <div class="card share-card">
+      <h3>📣 결과 공유하기</h3>
+      <p class="share-preview" id="share-preview"></p>
+      <div class="share-btns">
+        <button id="btn-copy" class="btn btn-primary" type="button">결과 복사 📋</button>
+        <button id="btn-image" class="btn btn-ghost" type="button">결과 이미지 저장 🖼️</button>
+      </div>
+      <button id="btn-share" class="btn btn-ghost btn-block" type="button" hidden>공유 시트 열기</button>
+      <div class="share-meta">
+        <div>내 최고 기록: <b id="result-best">-</b></div>
+        <div>다음 카드까지 <b id="result-countdown">-</b> (자정 KST)</div>
+      </div>
+      <button id="btn-retry" class="btn btn-navy btn-block" type="button">같은 카드로 다시 도전 ↻</button>
+    </div>
+    <p class="footnote">텅장 서바이벌 — 월급날까지 7일 · 로그인·광고 없음<br>ⓒ 2026 성용제 · 첫선 — 제1회 AI 창작·메이커 등단전 출품작</p>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var SITE_URL = 'https://yongj7.github.io/tongjang-survival/';
+  var START_BALANCE = 300000;
+  var STORE_KEY = 'tongjang-survival-v1';
+  var TOTAL = 14;
+
+  // 등급 컷 (최종 잔고 기준)
+  var GRADES = [
+    {min:210000, name:'강철 통장',    emoji:'🏆', line:'유혹 앞에서 흔들림이 없었다', range:'210,000원 이상'},
+    {min:150000, name:'월급 지킴이',  emoji:'😇', line:'유혹을 꽤 잘 이겼다',        range:'150,000 ~ 209,999원'},
+    {min:90000,  name:'텅장 방어대',  emoji:'🛡️', line:'평범한 직장인의 하루',        range:'90,000 ~ 149,999원'},
+    {min:30000,  name:'간신히 생존',  emoji:'🥲', line:'월급날이 코앞이었다',          range:'30,000 ~ 89,999원'},
+    {min:0,      name:'텅장 전설',    emoji:'💸', line:'통장이 텅 비었다. 다음 주엔 다를 거야', range:'30,000원 미만'}
+  ];
+
+  var ALL_CARDS = JSON.parse(document.getElementById('cards-json').textContent);
+  var AM_POOL = ALL_CARDS.filter(function(c){ return c.slot === 'am'; });
+  var PM_POOL = ALL_CARDS.filter(function(c){ return c.slot === 'pm' && c.id !== 'finale'; });
+  var FINALE = ALL_CARDS.filter(function(c){ return c.id === 'finale'; })[0];
+
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function reduceMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  /* ---------- KST date helpers ---------- */
+  function kstDateStr(d){
+    d = d || new Date();
+    return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
+  }
+  function kstPretty(d){
+    d = d || new Date();
+    return new Intl.DateTimeFormat('ko-KR', {timeZone:'Asia/Seoul', month:'long', day:'numeric', weekday:'short'}).format(d);
+  }
+  function msUntilKstMidnight(d){
+    d = d || new Date();
+    var now = d.getTime();
+    var kst = new Date(now + 9*3600*1000);
+    var next = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + 1) - 9*3600*1000;
+    return Math.max(0, next - now);
+  }
+  function fmtCountdown(ms){
+    var m = Math.floor(ms / 60000);
+    var h = Math.floor(m / 60);
+    m = m % 60;
+    if (h > 0) return h + '시간 ' + m + '분';
+    if (m > 0) return m + '분';
+    return '1분 안';
+  }
+
+  /* ---------- seeded rng ---------- */
+  function hashStr(s){
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rng){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(rng() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  // 큰 지출 카드(최대 45,000원 이상)는 하루 덱에 최대 2장까지만 섞는다 (날짜별 난이도 균형)
+  function isBigCard(c){ return Math.max(c.choices[0].cost, c.choices[1].cost) >= 45000; }
+  function pickCards(pool, count, nBig, rng){
+    var big = shuffle(pool.filter(isBigCard), rng);
+    var small = shuffle(pool.filter(function(c){ return !isBigCard(c); }), rng);
+    var nb = Math.min(nBig, big.length, count);
+    return shuffle(big.slice(0, nb).concat(small.slice(0, count - nb)), rng);
+  }
+  function buildDeck(dateStr){
+    var rng = mulberry32(hashStr('tongjang-survival:' + dateStr));
+    var nBigAm = (rng() < 0.5) ? 1 : 2;
+    var nBigPm = (nBigAm === 2) ? 0 : ((rng() < 0.6) ? 1 : 0);
+    var am = pickCards(clone(AM_POOL), 7, nBigAm, rng);
+    var pm = pickCards(clone(PM_POOL), 6, nBigPm, rng);
+    var deck = [];
+    for (var d = 0; d < 7; d++){
+      var morning = am[d];
+      var evening = (d < 6) ? pm[d] : FINALE;
+      [morning, evening].forEach(function(c, k){
+        var card = clone(c);
+        card.day = d + 1;
+        card.dnum = 7 - d;
+        card.slotLabel = (k === 0) ? '아침' : '저녁';
+        card.choices = shuffle(card.choices, rng);
+        deck.push(card);
+      });
+    }
+    return deck;
+  }
+
+  /* ---------- stats (localStorage) ---------- */
+  function loadStats(){
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; }
+  }
+  function saveStats(s){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch(e){}
+  }
+
+  /* ---------- state ---------- */
+  var S = null;
+  var R = null;   // last result
+  var numAnim = null;
+  var deltaTimer = null;
+  var countdownTimer = null;
+  var toastTimer = null;
+
+  function todayStr(){ return kstDateStr(new Date()); }
+
+  function showScreen(id){
+    ['screen-start', 'screen-game', 'screen-result'].forEach(function(s){
+      $(s).classList.toggle('active', s === id);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- start screen ---------- */
+  function renderStart(){
+    var dateStr = todayStr();
+    $('start-date').textContent = kstPretty(new Date());
+    var st = loadStats();
+    var box = $('best-record');
+    if (st.bestBalance !== undefined){
+      var todayTxt = '';
+      if (st.todayDate === dateStr && st.todayBestBalance !== undefined){
+        todayTxt = '오늘 최고 <b>' + fmt(st.todayBestBalance) + '원</b> · ';
+      }
+      box.innerHTML = '<span>' + todayTxt + '최고 기록 <b>' + fmt(st.bestBalance) + '원</b> ' + (st.bestGradeEmoji || '') + ' ' + (st.bestGradeName || '') + '</span>' +
+        '<span class="best-date">' + (st.bestDate ? esc(st.bestDate) + ' · ' + (st.plays || 1) + '판' : '') + '</span>';
+      box.hidden = false;
+    } else {
+      box.hidden = true;
+    }
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  /* ---------- game ---------- */
+  function startGame(){
+    S = {
+      dateStr: todayStr(),
+      prettyDate: kstPretty(new Date()),
+      deck: buildDeck(todayStr()),
+      idx: 0,
+      balance: START_BALANCE,
+      history: [],
+      chosen: false,
+      finished: false
+    };
+    $('game-date').textContent = S.prettyDate;
+    showScreen('screen-game');
+    setBalanceDisplay(S.balance);
+    updateGauge(S.balance);
+    buildSegments();
+    renderCard(false);
+    updateHud(false);
+  }
+
+  function buildSegments(){
+    var wrap = $('hud-segments');
+    wrap.innerHTML = '';
+    for (var i = 0; i < TOTAL; i++){
+      var d = document.createElement('div');
+      d.className = 'seg';
+      wrap.appendChild(d);
+    }
+  }
+  function updateSegments(){
+    var segs = $('hud-segments').children;
+    for (var i = 0; i < segs.length; i++){
+      segs[i].className = 'seg' + (i < S.idx ? ' done' : (i === S.idx && !S.finished ? ' now' : ''));
+    }
+  }
+
+  function currentCard(){ return S.deck[S.idx]; }
+
+  function updateHud(animate){
+    var card = currentCard();
+    $('hud-day').textContent = 'Day ' + card.day + '/7 · ' + card.slotLabel;
+    $('hud-dnum').textContent = 'D-' + card.dnum;
+    setBalanceDisplay(S.balance, animate);
+    updateGauge(S.balance);
+    updateSegments();
+  }
+
+  function setBalanceDisplay(val, animateFrom){
+    var el = $('hud-balance');
+    cancelAnimationFrame(numAnim);
+    function render(v){ el.innerHTML = fmt(v) + '<span>원</span>'; }
+    if (animateFrom === undefined || animateFrom === null || reduceMotion() || animateFrom === val){ render(val); return; }
+    var from = animateFrom, to = val, t0 = performance.now(), dur = 820;
+    function step(t){
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      render(from + (to - from) * e);
+      if (p < 1) numAnim = requestAnimationFrame(step);
+      else render(to);
+    }
+    numAnim = requestAnimationFrame(step);
+  }
+
+  function updateGauge(bal){
+    var pct = clamp(bal / START_BALANCE, 0, 1) * 100;
+    var fill = $('hud-gauge');
+    fill.style.width = pct + '%';
+    fill.className = 'gauge-fill' + (pct < 15 ? ' low' : (pct < 45 ? ' mid' : ''));
+  }
+
+  function renderCard(withAnim){
+    var card = currentCard();
+    var scene = $('scene-card');
+    S.chosen = false;
+
+    function paint(){
+      $('card-tag').textContent = card.emoji + ' ' + card.tag;
+      $('card-step').textContent = (S.idx + 1) + ' / ' + TOTAL;
+      $('card-title').textContent = card.title;
+      $('card-desc').textContent = card.desc;
+
+      var wrap = $('choices');
+      wrap.innerHTML = '';
+      card.choices.forEach(function(ch, i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice';
+        b.setAttribute('data-i', i);
+        b.innerHTML = '<span class="choice-label"><span class="choice-key">' + (i === 0 ? '1' : '2') + '</span><span>' + esc(ch.label) + '</span></span>' +
+                      '<span class="choice-cost">?</span>';
+        b.addEventListener('click', function(){ choose(i); });
+        wrap.appendChild(b);
+      });
+      $('feedback').hidden = true;
+      $('choice-hint').hidden = false;
+      $('hud-delta').hidden = true;
+      scene.classList.remove('out');
+      scene.style.animation = 'none';
+      void scene.offsetWidth;
+      scene.style.animation = '';
+      if (!withAnim) scene.classList.remove('out');
+    }
+
+    if (withAnim && !reduceMotion()){
+      scene.classList.add('out');
+      setTimeout(paint, 190);
+    } else {
+      paint();
+    }
+  }
+
+  function choose(i){
+    if (!S || S.chosen || !S || S.finished) return;
+    S.chosen = true;
+    var card = currentCard();
+    var chosen = card.choices[i];
+    var other = card.choices[1 - i];
+    var cost = chosen.cost;
+    var maxCost = Math.max(chosen.cost, other.cost);
+    var saved = maxCost - cost;
+    var saveItem = saved > 0 ? (chosen.save || chosen.label) : null;
+
+    var prevBalance = S.balance;
+    S.balance -= cost;
+    S.history.push({
+      cardId: card.id, emoji: card.emoji, title: card.title, tag: card.tag,
+      choiceLabel: chosen.label, cost: cost, saved: saved, saveItem: saveItem,
+      otherCost: other.cost
+    });
+
+    // reveal buttons
+    var btns = $('choices').querySelectorAll('.choice');
+    btns.forEach(function(b, j){
+      b.disabled = true;
+      var ch = card.choices[j];
+      var costEl = b.querySelector('.choice-cost');
+      costEl.textContent = (ch.cost === 0 ? '0원' : '−' + fmt(ch.cost) + '원');
+      if (j === i){
+        b.classList.add('chosen');
+        costEl.classList.add(ch.cost > 0 ? 'paid' : 'free');
+      } else {
+        b.classList.add('dim');
+      }
+    });
+
+    // hud
+    setBalanceDisplay(S.balance, prevBalance);
+    updateGauge(S.balance);
+    var delta = $('hud-delta');
+    if (cost > 0){
+      delta.className = 'delta-chip spend';
+      delta.textContent = '−' + fmt(cost) + '원';
+    } else {
+      delta.className = 'delta-chip save';
+      delta.textContent = '🛡️ +' + fmt(saved) + '원 참음';
+    }
+    delta.hidden = false;
+    delta.style.animation = 'none';
+    void delta.offsetWidth;
+    delta.style.animation = '';
+
+    // feedback
+    $('feedback-line').textContent = chosen.result;
+    var fs = $('feedback-saved');
+    if (saved > 0){
+      fs.className = 'feedback-saved';
+      fs.textContent = (cost > 0 ? '−' + fmt(cost) + '원 · ' : '') + '🛡️ ' + fmt(saved) + '원 참음';
+    } else {
+      fs.className = 'feedback-saved spent';
+      fs.textContent = '💸 ' + fmt(cost) + '원 지출';
+    }
+    fs.hidden = false;
+    $('feedback').hidden = false;
+    $('choice-hint').hidden = true;
+
+    var nextBtn = $('btn-next');
+    var isLast = S.idx === S.deck.length - 1;
+    if (S.balance <= 0){
+      nextBtn.textContent = '잔고 0원… 결과 보기 →';
+    } else if (isLast){
+      nextBtn.textContent = '월급날 아침 맞기 🌅';
+    } else {
+      nextBtn.textContent = '다음 카드 →';
+    }
+    if (navigator.vibrate && cost > 0){ try { navigator.vibrate(15); } catch(e){} }
+    setTimeout(function(){ nextBtn.focus({preventScroll:true}); }, 80);
+  }
+
+  function nextCard(){
+    if (!S || !S.chosen) return;
+    var card = currentCard();
+    var isLast = S.idx === S.deck.length - 1;
+    if (S.balance <= 0 || isLast){
+      S.finished = true;
+      finish();
+      return;
+    }
+    S.idx += 1;
+    updateHud(false);
+    renderCard(true);
+  }
+
+  /* ---------- result ---------- */
+  function gradeFor(balance){
+    for (var i = 0; i < GRADES.length; i++){
+      if (balance >= GRADES[i].min) return i;
+    }
+    return GRADES.length - 1;
+  }
+
+  function finish(){
+    var finalBalance = Math.max(0, S.balance);
+    var bankrupt = S.balance <= 0;
+    var spent = START_BALANCE - finalBalance;
+    var savedItems = S.history.filter(function(h){ return h.saved > 0 && h.saveItem; })
+      .map(function(h){ return {emoji: h.emoji, label: h.saveItem, amount: h.saved}; })
+      .sort(function(a, b){ return b.amount - a.amount; });
+    var savedTotal = savedItems.reduce(function(a, b){ return a + b.amount; }, 0);
+    var spentCount = S.history.filter(function(h){ return h.cost > 0; }).length;
+    var gi = gradeFor(finalBalance);
+    var grade = GRADES[gi];
+
+    R = {
+      dateStr: S.dateStr, prettyDate: S.prettyDate,
+      finalBalance: finalBalance, bankrupt: bankrupt, overspent: Math.max(0, -S.balance),
+      spent: spent, spentCount: spentCount,
+      savedItems: savedItems, savedTotal: savedTotal,
+      gradeIndex: gi, grade: grade,
+      cardsPlayed: S.history.length
+    };
+
+    // stats
+    var st = loadStats();
+    st.plays = (st.plays || 0) + 1;
+    if (st.todayDate !== R.dateStr){ st.todayDate = R.dateStr; st.todayBestBalance = finalBalance; st.todayBestGradeName = grade.name; st.todayBestGradeEmoji = grade.emoji; }
+    else if (finalBalance > (st.todayBestBalance || 0)){ st.todayBestBalance = finalBalance; st.todayBestGradeName = grade.name; st.todayBestGradeEmoji = grade.emoji; }
+    if (st.bestBalance === undefined || finalBalance > st.bestBalance){
+      st.bestBalance = finalBalance; st.bestGradeName = grade.name; st.bestGradeEmoji = grade.emoji; st.bestDate = R.dateStr;
+    }
+    st.lastResult = {date: R.dateStr, balance: finalBalance, grade: grade.name};
+    saveStats(st);
+    R.stats = st;
+
+    renderResult();
+    showScreen('screen-result');
+    if (gi <= 1 && !bankrupt) launchConfetti();
+  }
+
+  function renderResult(){
+    $('result-date').textContent = R.prettyDate + ' 도전 결과';
+    $('result-emoji').textContent = R.grade.emoji;
+    $('result-grade').textContent = R.grade.name;
+    $('result-gradeline').textContent = R.grade.line;
+
+    var balEl = $('result-balance');
+    balEl.innerHTML = fmt(R.finalBalance) + '<span>원</span>';
+    balEl.classList.toggle('bankrupt', R.bankrupt);
+    if (R.bankrupt){
+      $('result-balance-label').textContent = '월급날까지 버티지 못했어요 💥';
+      $('result-sub').textContent = R.overspent > 0
+        ? '300,000원을 다 쓰고도 ' + fmt(R.overspent) + '원이 더 나갔어요'
+        : '딱 0원. 한 푼도 남기지 못했어요';
+    } else {
+      $('result-balance-label').textContent = '월급날 아침, 남은 잔고';
+      $('result-sub').textContent = '300,000원으로 시작해 ' + fmt(R.spent) + '원 썼어요 · ' + R.cardsPlayed + '장의 카드를 버텼어요';
+    }
+
+    // tier list
+    var tiers = $('result-tiers');
+    tiers.innerHTML = '';
+    GRADES.forEach(function(g, i){
+      var li = document.createElement('li');
+      li.className = 'tier-row' + (i === R.gradeIndex ? ' current' : '');
+      li.innerHTML = '<span>' + g.emoji + ' ' + g.name + (i === R.gradeIndex ? '<em>지금 여기</em>' : '') + '</span><span class="tier-range">' + g.range + '</span>';
+      tiers.appendChild(li);
+    });
+
+    // saved list
+    $('saved-total').textContent = fmt(R.savedTotal) + '원';
+    var list = $('saved-list');
+    list.innerHTML = '';
+    if (R.savedItems.length === 0){
+      list.hidden = true;
+      $('saved-empty').hidden = false;
+    } else {
+      list.hidden = false;
+      $('saved-empty').hidden = true;
+      R.savedItems.forEach(function(it){
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="saved-item"><span class="saved-emoji">' + it.emoji + '</span><span>' + esc(it.label) + '</span></span><span class="saved-amt">+' + fmt(it.amount) + '원</span>';
+        list.appendChild(li);
+      });
+    }
+    $('spent-line').textContent = R.bankrupt
+      ? '쓴 것 ' + R.spentCount + '건 · ' + fmt(R.spent) + '원 (300,000원 초과)'
+      : '쓴 것 ' + R.spentCount + '건 · ' + fmt(R.spent) + '원';
+
+    // share preview
+    $('share-preview').textContent = buildShareText();
+
+    // best record
+    var st = R.stats;
+    $('result-best').textContent = fmt(st.bestBalance) + '원 · ' + st.bestGradeName + ' ' + st.bestGradeEmoji + (st.todayBestBalance !== undefined && st.todayBestBalance !== st.bestBalance ? ' (오늘 최고 ' + fmt(st.todayBestBalance) + '원)' : '');
+
+    // share button
+    if (navigator.share){
+      $('btn-share').hidden = false;
+    } else {
+      $('btn-share').hidden = true;
+    }
+
+    updateCountdown();
+    clearInterval(countdownTimer);
+    countdownTimer = setInterval(updateCountdown, 30000);
+  }
+
+  function updateCountdown(){
+    $('result-countdown').textContent = fmtCountdown(msUntilKstMidnight(new Date()));
+  }
+
+  function buildShareText(){
+    var lines = [];
+    lines.push('🛟 텅장 서바이벌 — 월급날까지 7일');
+    lines.push('오늘(' + R.prettyDate + ')의 결과: 최종 잔고 ' + fmt(R.finalBalance) + '원 · ' + R.grade.name + ' ' + R.grade.emoji);
+    lines.push('이번 주에 참은 것: ' + fmt(R.savedTotal) + '원');
+    if (R.savedItems.length){
+      var names = R.savedItems.slice(0, 3).map(function(x){ return x.label; }).join(', ');
+      if (R.savedItems.length > 3) names += ' 외 ' + (R.savedItems.length - 3) + '개';
+      lines.push('(' + names + ')');
+    } else {
+      lines.push('(이번 주엔 참은 게 없었다… 다음엔 나도!)');
+    }
+    lines.push('나도 오늘의 카드에 도전해 보기 → ' + SITE_URL);
+    return lines.join('\n');
+  }
+
+  /* ---------- share: copy ---------- */
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  /* ---------- share: image ---------- */
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  var KR_FONT = '"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif';
+  function fitFont(ctx, text, maxW, weight, startSize, family){
+    var size = startSize;
+    while (size > 18){
+      ctx.font = weight + ' ' + size + 'px ' + family;
+      if (ctx.measureText(text).width <= maxW) break;
+      size -= 2;
+    }
+    ctx.font = weight + ' ' + size + 'px ' + family;
+    return size;
+  }
+  function drawResultCard(){
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    if (!ctx) return null;
+
+    // background
+    ctx.fillStyle = '#FFF4D8'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(27,42,74,.07)';
+    for (var py = 22; py < H; py += 38){
+      for (var px = 22; px < W; px += 38){
+        ctx.beginPath(); ctx.arc(px, py, 2.3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // main navy panel
+    ctx.fillStyle = '#1B2A4A';
+    roundRect(ctx, 56, 56, W - 112, 1010, 52); ctx.fill();
+    // yellow corner glow
+    ctx.save();
+    roundRect(ctx, 56, 56, W - 112, 1010, 52); ctx.clip();
+    ctx.fillStyle = 'rgba(255,201,60,.16)';
+    ctx.beginPath(); ctx.arc(W - 120, 60, 230, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+    // title pill
+    ctx.fillStyle = '#FFC93C';
+    roundRect(ctx, 110, 108, 380, 60, 30); ctx.fill();
+    ctx.fillStyle = '#1B2A4A';
+    ctx.font = '900 30px ' + KR_FONT;
+    ctx.fillText('텅장 서바이벌 · 월급날까지 7일', 300, 140);
+
+    ctx.fillStyle = 'rgba(255,255,255,.72)';
+    ctx.font = '700 30px ' + KR_FONT;
+    ctx.fillText(R.prettyDate + '의 도전 결과', W / 2, 226);
+
+    // emoji
+    ctx.font = '170px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.fillText(R.grade.emoji, W / 2, 400);
+
+    // grade name + line
+    ctx.fillStyle = '#FFFFFF';
+    fitFont(ctx, R.grade.name, W - 240, '900', 84, KR_FONT);
+    ctx.fillText(R.grade.name, W / 2, 548);
+    ctx.fillStyle = 'rgba(255,255,255,.78)';
+    fitFont(ctx, R.grade.line, W - 200, '700', 36, KR_FONT);
+    ctx.fillText(R.grade.line, W / 2, 616);
+
+    // divider
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(130, 676); ctx.lineTo(W - 130, 676); ctx.stroke();
+
+    // balance
+    ctx.fillStyle = 'rgba(255,255,255,.7)';
+    ctx.font = '800 30px ' + KR_FONT;
+    ctx.fillText(R.bankrupt ? '잔고 0원 · 파산' : '월급날 아침, 남은 잔고', W / 2, 728);
+    ctx.fillStyle = '#FFC93C';
+    var balText = fmt(R.finalBalance) + '원';
+    fitFont(ctx, balText, W - 200, '900', 118, KR_FONT);
+    ctx.fillText(balText, W / 2, 820);
+
+    // saved
+    ctx.fillStyle = '#7FE8C4';
+    var savedText = '이번 주에 참은 것 ' + fmt(R.savedTotal) + '원';
+    fitFont(ctx, savedText, W - 200, '900', 42, KR_FONT);
+    ctx.fillText(savedText, W / 2, 908);
+
+    // top 3 saved items
+    ctx.font = '700 31px ' + KR_FONT;
+    var items = R.savedItems.slice(0, 3);
+    if (items.length){
+      items.forEach(function(it, i){
+        var y = 972 + i * 44;
+        ctx.fillStyle = 'rgba(255,255,255,.86)';
+        var line = it.emoji + ' ' + it.label + '  +' + fmt(it.amount) + '원';
+        fitFont(ctx, line, W - 220, '700', 31, KR_FONT);
+        ctx.fillText(line, W / 2, y);
+      });
+      if (R.savedItems.length > 3){
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        ctx.font = '700 26px ' + KR_FONT;
+        ctx.fillText('외 ' + (R.savedItems.length - 3) + '개 더 참았어요', W / 2, 972 + 3 * 44);
+      }
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,.7)';
+      ctx.font = '700 31px ' + KR_FONT;
+      ctx.fillText('이번 주엔 참은 게 없어요… 다음엔 나도!', W / 2, 972);
+    }
+
+    // footer
+    ctx.fillStyle = '#1B2A4A';
+    ctx.font = '900 40px ' + KR_FONT;
+    ctx.fillText('나도 오늘의 카드에 도전하기', W / 2, 1132);
+    ctx.fillStyle = '#5E6E8F';
+    ctx.font = '800 33px ' + KR_FONT;
+    ctx.fillText('yongj7.github.io/tongjang-survival', W / 2, 1190);
+    ctx.fillStyle = '#8A96AD';
+    ctx.font = '700 26px ' + KR_FONT;
+    ctx.fillText('매일 자정, 오늘의 유혹 카드가 바뀝니다', W / 2, 1272);
+
+    return c;
+  }
+
+  function saveResultImage(){
+    try {
+      var c = drawResultCard();
+      if (!c){ toast('이미지를 만들 수 없어요'); return; }
+      var filename = 'tongjang-survival-' + (R ? R.dateStr : todayStr()) + '.png';
+      function download(blobOrUrl, revoke){
+        var a = document.createElement('a');
+        a.href = blobOrUrl; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        if (revoke) setTimeout(function(){ URL.revokeObjectURL(blobOrUrl); }, 3000);
+      }
+      if (c.toBlob){
+        c.toBlob(function(blob){
+          if (blob){ download(URL.createObjectURL(blob), true); toast('결과 이미지를 저장했어요 🖼️'); }
+          else { download(c.toDataURL('image/png'), false); toast('결과 이미지를 저장했어요 🖼️'); }
+        }, 'image/png');
+      } else {
+        download(c.toDataURL('image/png'), false);
+        toast('결과 이미지를 저장했어요 🖼️');
+      }
+    } catch(e){
+      toast('이미지 저장이 안 됐어요. 화면을 캡처해 주세요');
+    }
+  }
+
+  /* ---------- confetti ---------- */
+  function launchConfetti(){
+    if (reduceMotion()) return;
+    var layer = $('confetti-layer');
+    var colors = ['#FFC93C', '#1B2A4A', '#FF6B57', '#2BD4A2', '#FFFFFF'];
+    for (var i = 0; i < 46; i++){
+      var p = document.createElement('span');
+      p.className = 'confetti';
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+      p.style.animationDelay = (Math.random() * 0.5) + 's';
+      p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+      p.style.width = (8 + Math.random() * 6) + 'px';
+      layer.appendChild(p);
+    }
+    setTimeout(function(){ layer.innerHTML = ''; }, 4200);
+  }
+
+  /* ---------- events ---------- */
+  $('btn-start').addEventListener('click', startGame);
+  $('btn-next').addEventListener('click', nextCard);
+  $('btn-retry').addEventListener('click', function(){
+    clearInterval(countdownTimer);
+    startGame();
+  });
+  $('btn-copy').addEventListener('click', function(){
+    if (!R) return;
+    var text = buildShareText();
+    copyText(text).then(function(ok){
+      if (ok){
+        toast('결과를 복사했어요! 친구에게 붙여넣어 보내 보세요 📋');
+        var btn = $('btn-copy');
+        var prev = btn.textContent;
+        btn.textContent = '복사됨 ✓';
+        setTimeout(function(){ btn.textContent = prev; }, 1800);
+      } else {
+        toast('복사가 안 됐어요. 아래 결과를 길게 눌러 복사해 주세요');
+      }
+    });
+  });
+  $('btn-share').addEventListener('click', function(){
+    if (!R || !navigator.share) return;
+    navigator.share({
+      title: '텅장 서바이벌 — 월급날까지 7일',
+      text: buildShareText(),
+      url: SITE_URL
+    }).catch(function(){});
+  });
+  $('btn-image').addEventListener('click', saveResultImage);
+
+  document.addEventListener('keydown', function(e){
+    var gameActive = $('screen-game').classList.contains('active');
+    if (!gameActive || !S || S.finished) return;
+    if (!S.chosen && (e.key === '1' || e.key === '2')){
+      choose(Number(e.key) - 1);
+    } else if (S.chosen && (e.key === 'Enter' || e.key === ' ')){
+      if (document.activeElement && document.activeElement.classList.contains('choice')) return;
+    }
+  });
+
+  // expose small debug hooks for verification (read-only state peek)
+  window.__tongjang = {
+    getState: function(){
+      return S ? {idx: S.idx, balance: S.balance, chosen: S.chosen, finished: S.finished, cards: S.deck.map(function(c){ return c.id + ':' + c.day + ':' + c.slotLabel + ':' + c.choices.map(function(x){ return x.cost; }).join('/'); })} : null;
+    },
+    getResult: function(){ return R ? {finalBalance: R.finalBalance, savedTotal: R.savedTotal, grade: R.grade.name, bankrupt: R.bankrupt, savedCount: R.savedItems.length, shareText: buildShareText()} : null; },
+    deckFor: function(d){ return buildDeck(d).map(function(c){ return c.id + ':' + c.day + ':' + c.slotLabel + ':' + c.choices.map(function(x){ return x.cost; }).join('/'); }); }
+  };
+
+  renderStart();
+})();
+</script>
+</body>
+</html>
