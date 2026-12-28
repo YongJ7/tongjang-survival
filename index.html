@@ -622,7 +622,7 @@ body::after{
     updateGauge(S.balance);
     buildSegments();
     renderCard(false);
-    updateHud(false);
+    updateHud();
   }
 
   function buildSegments(){
@@ -643,11 +643,11 @@ body::after{
 
   function currentCard(){ return S.deck[S.idx]; }
 
-  function updateHud(animate){
+  function updateHud(){
     var card = currentCard();
     $('hud-day').textContent = 'Day ' + card.day + '/7 · ' + card.slotLabel;
     $('hud-dnum').textContent = 'D-' + card.dnum;
-    setBalanceDisplay(S.balance, animate);
+    setBalanceDisplay(S.balance);
     updateGauge(S.balance);
     updateSegments();
   }
@@ -656,7 +656,7 @@ body::after{
     var el = $('hud-balance');
     cancelAnimationFrame(numAnim);
     function render(v){ el.innerHTML = fmt(v) + '<span>원</span>'; }
-    if (animateFrom === undefined || animateFrom === null || reduceMotion() || animateFrom === val){ render(val); return; }
+    if (typeof animateFrom !== 'number' || reduceMotion() || animateFrom === val){ render(val); return; }
     var from = animateFrom, to = val, t0 = performance.now(), dur = 820;
     function step(t){
       var p = Math.min(1, (t - t0) / dur);
@@ -805,7 +805,7 @@ body::after{
       return;
     }
     S.idx += 1;
-    updateHud(false);
+    updateHud();
     renderCard(true);
   }
 
