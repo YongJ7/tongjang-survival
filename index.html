@@ -613,6 +613,7 @@ body::after{
       balance: START_BALANCE,
       history: [],
       chosen: false,
+      transitioning: false,
       finished: false
     };
     $('game-date').textContent = S.prettyDate;
@@ -678,8 +679,10 @@ body::after{
     var card = currentCard();
     var scene = $('scene-card');
     S.chosen = false;
+    S.transitioning = true;
 
     function paint(){
+      S.transitioning = false;
       $('card-tag').textContent = card.emoji + ' ' + card.tag;
       $('card-step').textContent = (S.idx + 1) + ' / ' + TOTAL;
       $('card-title').textContent = card.title;
@@ -716,7 +719,7 @@ body::after{
   }
 
   function choose(i){
-    if (!S || S.chosen || !S || S.finished) return;
+    if (!S || S.chosen || S.transitioning || S.finished) return;
     S.chosen = true;
     var card = currentCard();
     var chosen = card.choices[i];
@@ -1167,7 +1170,7 @@ body::after{
   document.addEventListener('keydown', function(e){
     var gameActive = $('screen-game').classList.contains('active');
     if (!gameActive || !S || S.finished) return;
-    if (!S.chosen && (e.key === '1' || e.key === '2')){
+    if (!S.chosen && !S.transitioning && (e.key === '1' || e.key === '2')){
       choose(Number(e.key) - 1);
     } else if (S.chosen && (e.key === 'Enter' || e.key === ' ')){
       if (document.activeElement && document.activeElement.classList.contains('choice')) return;
