@@ -995,7 +995,7 @@ body::after{
   function buildShareText(){
     var lines = [];
     lines.push('🛟 텅장 서바이벌 — 월급날까지 7일');
-    lines.push('오늘(' + R.prettyDate + ')의 결과: 최종 잔고 ' + fmt(R.finalBalance) + '원 · ' + R.grade.name + ' ' + R.grade.emoji);
+    lines.push(R.prettyDate + '의 결과: 최종 잔고 ' + fmt(R.finalBalance) + '원 · ' + R.grade.name + ' ' + R.grade.emoji);
     lines.push('이번 주에 참은 것: ' + fmt(R.savedTotal) + '원');
     if (R.savedItems.length){
       var names = R.savedItems.slice(0, 3).map(function(x){ return x.label; }).join(', ');
@@ -1067,91 +1067,94 @@ body::after{
     }
 
     // main navy panel
+    var PX = 56, PW = W - 112, PY = 56, PH = 1044;
     ctx.fillStyle = '#1B2A4A';
-    roundRect(ctx, 56, 56, W - 112, 1010, 52); ctx.fill();
-    // yellow corner glow
+    roundRect(ctx, PX, PY, PW, PH, 52); ctx.fill();
+    // subtle top sheen
     ctx.save();
-    roundRect(ctx, 56, 56, W - 112, 1010, 52); ctx.clip();
-    ctx.fillStyle = 'rgba(255,201,60,.16)';
-    ctx.beginPath(); ctx.arc(W - 120, 60, 230, 0, Math.PI * 2); ctx.fill();
+    roundRect(ctx, PX, PY, PW, PH, 52); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.05)';
+    ctx.beginPath(); ctx.arc(W - 80, 40, 260, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
-    // title pill
+    // title pill (auto width)
+    var pillText = '텅장 서바이벌 · 월급날까지 7일';
+    ctx.font = '900 29px ' + KR_FONT;
+    var pillW = Math.min(PW - 80, ctx.measureText(pillText).width + 64);
     ctx.fillStyle = '#FFC93C';
-    roundRect(ctx, 110, 108, 380, 60, 30); ctx.fill();
+    roundRect(ctx, (W - pillW) / 2, 100, pillW, 58, 29); ctx.fill();
     ctx.fillStyle = '#1B2A4A';
-    ctx.font = '900 30px ' + KR_FONT;
-    ctx.fillText('텅장 서바이벌 · 월급날까지 7일', 300, 140);
+    fitFont(ctx, pillText, pillW - 40, '900', 29, KR_FONT);
+    ctx.fillText(pillText, W / 2, 129);
 
     ctx.fillStyle = 'rgba(255,255,255,.72)';
     ctx.font = '700 30px ' + KR_FONT;
-    ctx.fillText(R.prettyDate + '의 도전 결과', W / 2, 226);
+    ctx.fillText(R.prettyDate + '의 도전 결과', W / 2, 204);
 
     // emoji
-    ctx.font = '170px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    ctx.fillText(R.grade.emoji, W / 2, 400);
+    ctx.font = '150px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.fillText(R.grade.emoji, W / 2, 372);
 
     // grade name + line
     ctx.fillStyle = '#FFFFFF';
-    fitFont(ctx, R.grade.name, W - 240, '900', 84, KR_FONT);
-    ctx.fillText(R.grade.name, W / 2, 548);
+    fitFont(ctx, R.grade.name, W - 220, '900', 82, KR_FONT);
+    ctx.fillText(R.grade.name, W / 2, 512);
     ctx.fillStyle = 'rgba(255,255,255,.78)';
-    fitFont(ctx, R.grade.line, W - 200, '700', 36, KR_FONT);
-    ctx.fillText(R.grade.line, W / 2, 616);
+    fitFont(ctx, R.grade.line, W - 180, '700', 34, KR_FONT);
+    ctx.fillText(R.grade.line, W / 2, 580);
 
     // divider
     ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(130, 676); ctx.lineTo(W - 130, 676); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(130, 636); ctx.lineTo(W - 130, 636); ctx.stroke();
 
     // balance
     ctx.fillStyle = 'rgba(255,255,255,.7)';
-    ctx.font = '800 30px ' + KR_FONT;
-    ctx.fillText(R.bankrupt ? '잔고 0원 · 파산' : '월급날 아침, 남은 잔고', W / 2, 728);
+    ctx.font = '800 28px ' + KR_FONT;
+    ctx.fillText(R.bankrupt ? '잔고 0원 · 파산' : '월급날 아침, 남은 잔고', W / 2, 680);
     ctx.fillStyle = '#FFC93C';
     var balText = fmt(R.finalBalance) + '원';
-    fitFont(ctx, balText, W - 200, '900', 118, KR_FONT);
-    ctx.fillText(balText, W / 2, 820);
+    fitFont(ctx, balText, W - 220, '900', 106, KR_FONT);
+    ctx.fillText(balText, W / 2, 768);
 
-    // saved
+    // saved total
     ctx.fillStyle = '#7FE8C4';
     var savedText = '이번 주에 참은 것 ' + fmt(R.savedTotal) + '원';
-    fitFont(ctx, savedText, W - 200, '900', 42, KR_FONT);
-    ctx.fillText(savedText, W / 2, 908);
+    fitFont(ctx, savedText, W - 200, '900', 40, KR_FONT);
+    ctx.fillText(savedText, W / 2, 856);
 
     // top 3 saved items
-    ctx.font = '700 31px ' + KR_FONT;
     var items = R.savedItems.slice(0, 3);
     if (items.length){
       items.forEach(function(it, i){
-        var y = 972 + i * 44;
-        ctx.fillStyle = 'rgba(255,255,255,.86)';
+        var y = 922 + i * 46;
+        ctx.fillStyle = 'rgba(255,255,255,.88)';
         var line = it.emoji + ' ' + it.label + '  +' + fmt(it.amount) + '원';
-        fitFont(ctx, line, W - 220, '700', 31, KR_FONT);
+        fitFont(ctx, line, W - 220, '700', 30, KR_FONT);
         ctx.fillText(line, W / 2, y);
       });
       if (R.savedItems.length > 3){
-        ctx.fillStyle = 'rgba(255,255,255,.55)';
-        ctx.font = '700 26px ' + KR_FONT;
-        ctx.fillText('외 ' + (R.savedItems.length - 3) + '개 더 참았어요', W / 2, 972 + 3 * 44);
+        ctx.fillStyle = 'rgba(255,255,255,.6)';
+        ctx.font = '700 24px ' + KR_FONT;
+        ctx.fillText('외 ' + (R.savedItems.length - 3) + '개 더 참았어요', W / 2, 1054);
       }
     } else {
       ctx.fillStyle = 'rgba(255,255,255,.7)';
-      ctx.font = '700 31px ' + KR_FONT;
-      ctx.fillText('이번 주엔 참은 게 없어요… 다음엔 나도!', W / 2, 972);
+      ctx.font = '700 30px ' + KR_FONT;
+      ctx.fillText('이번 주엔 참은 게 없어요… 다음엔 나도!', W / 2, 922);
     }
 
     // footer
     ctx.fillStyle = '#1B2A4A';
-    ctx.font = '900 40px ' + KR_FONT;
-    ctx.fillText('나도 오늘의 카드에 도전하기', W / 2, 1132);
+    ctx.font = '900 38px ' + KR_FONT;
+    ctx.fillText('나도 오늘의 카드에 도전하기', W / 2, 1150);
     ctx.fillStyle = '#5E6E8F';
-    ctx.font = '800 33px ' + KR_FONT;
-    ctx.fillText('yongj7.github.io/tongjang-survival', W / 2, 1190);
+    ctx.font = '800 32px ' + KR_FONT;
+    ctx.fillText('yongj7.github.io/tongjang-survival', W / 2, 1208);
     ctx.fillStyle = '#8A96AD';
-    ctx.font = '700 26px ' + KR_FONT;
-    ctx.fillText('매일 자정, 오늘의 유혹 카드가 바뀝니다', W / 2, 1272);
+    ctx.font = '700 25px ' + KR_FONT;
+    ctx.fillText('매일 자정, 오늘의 유혹 카드가 바뀝니다', W / 2, 1280);
 
     return c;
   }
