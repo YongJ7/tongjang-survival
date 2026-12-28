@@ -206,7 +206,7 @@ body::after{
 .hero{margin:0;}
 .hero-img{display:block; width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:24px; box-shadow:var(--shadow); border:3px solid #fff; background:var(--cream-2);}
 .start-head{text-align:center; display:flex; flex-direction:column; gap:6px; margin-top:2px;}
-.start-head h1{margin:0; font-size:42px; line-height:1.08; font-weight:900; letter-spacing:-.035em; color:var(--navy);}
+.start-head h1{margin:0; font-size:42px; line-height:1.1; font-weight:900; letter-spacing:-.035em; color:var(--navy); text-wrap:balance;}
 .start-head h1 .hl{background:linear-gradient(transparent 62%, var(--yellow) 62%); padding:0 3px;}
 .start-head .subtitle{margin:0; font-size:17px; font-weight:800; color:var(--navy-2);}
 .start-head .subtitle b{color:var(--navy); font-weight:900;}
@@ -215,9 +215,9 @@ body::after{
 .start-line b{font-weight:900; color:var(--navy); background:linear-gradient(transparent 65%, var(--yellow-2) 65%);}
 .rules{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
 .rules li{display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:700; color:var(--navy-2); background:var(--paper-2); border:1.5px solid var(--line); border-radius:14px; padding:10px 12px;}
-.best-record{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--navy); color:#fff; border-radius:16px; padding:12px 14px; font-size:13.5px; font-weight:700;}
+.best-record{display:flex; flex-direction:column; gap:4px; background:var(--navy); color:#fff; border-radius:16px; padding:12px 14px; font-size:13.5px; font-weight:700; line-height:1.5;}
 .best-record b{color:var(--yellow-2); font-weight:900;}
-.best-record .best-date{opacity:.7; font-size:12px;}
+.best-record .best-date{opacity:.72; font-size:12px; font-weight:700;}
 
 /* ---------- game hud ---------- */
 #screen-game{gap:12px;}
@@ -247,8 +247,8 @@ body::after{
 .scene-meta{display:flex; justify-content:space-between; align-items:center;}
 .chip-tag{background:var(--cream-2); color:var(--navy); font-weight:900; font-size:13px; padding:5px 11px; border-radius:999px;}
 .scene-step{font-size:12.5px; color:var(--navy-soft); font-weight:800; font-variant-numeric:tabular-nums;}
-.scene-title{font-size:23px; font-weight:900; letter-spacing:-.025em; margin:2px 0 0; line-height:1.28;}
-.scene-desc{font-size:15px; line-height:1.62; color:var(--navy-soft); margin:0; font-weight:600;}
+.scene-title{font-size:23px; font-weight:900; letter-spacing:-.025em; margin:2px 0 0; line-height:1.3; text-wrap:balance;}
+.scene-desc{font-size:15px; line-height:1.62; color:var(--navy-soft); margin:0; font-weight:600; text-wrap:pretty;}
 .choices{display:flex; flex-direction:column; gap:10px; margin-top:4px;}
 .choice{
   display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left;
@@ -260,6 +260,7 @@ body::after{
 .choice:active:not(:disabled){transform:translateY(1px);}
 .choice:focus-visible{outline:3px solid var(--navy); outline-offset:2px;}
 .choice .choice-label{display:flex; align-items:center; gap:10px; min-width:0;}
+.choice .choice-label > span:last-child{min-width:0; text-wrap:pretty;}
 .choice .choice-key{flex:none; width:26px; height:26px; border-radius:9px; background:var(--navy); color:#fff; font-size:13px; display:grid; place-items:center; font-weight:900;}
 .choice .choice-cost{flex:none; font-size:13.5px; font-weight:900; font-variant-numeric:tabular-nums; padding:4px 9px; border-radius:999px; background:var(--cream-2); color:var(--navy-soft); white-space:nowrap;}
 .choice:disabled{cursor:default;}
@@ -269,16 +270,18 @@ body::after{
 .choice.dim{opacity:.48;}
 .hint{margin:0; text-align:center; font-size:12.5px; font-weight:700; color:var(--navy-soft);}
 .feedback{margin-top:2px; padding:14px; border-radius:18px; background:var(--cream); border:1.5px dashed #E6D3A4; display:flex; flex-direction:column; gap:10px; animation:chipIn .28s ease both;}
-.feedback-line{margin:0; font-size:15px; font-weight:800; line-height:1.55;}
+.feedback-line{margin:0; font-size:15px; font-weight:800; line-height:1.55; text-wrap:pretty;}
 .feedback-saved{align-self:flex-start; font-size:13px; font-weight:900; padding:5px 11px; border-radius:999px; background:var(--green-soft); color:var(--green); font-variant-numeric:tabular-nums;}
 .feedback-saved.spent{background:var(--coral-soft); color:var(--coral-deep);}
+.feedback-actions{display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px;}
+.btn-undo{padding:15px 14px; font-size:14.5px; white-space:nowrap;}
 .btn-next{width:100%;}
 
 /* ---------- result ---------- */
 #screen-result{gap:14px;}
 .result-head{display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; padding-top:4px;}
 .grade-badge{width:112px; height:112px; border-radius:50%; background:var(--yellow); display:grid; place-items:center; font-size:60px; margin:4px auto 2px; box-shadow:0 9px 0 var(--yellow-deep), var(--shadow); animation:pop .5s cubic-bezier(.34,1.56,.64,1) both;}
-.grade-name{font-size:34px; font-weight:900; letter-spacing:-.03em; line-height:1.15;}
+.grade-name{font-size:34px; font-weight:900; letter-spacing:-.03em; line-height:1.18; text-wrap:balance;}
 .grade-line{margin:0; font-size:15px; font-weight:700; color:var(--navy-2);}
 .result-card{display:flex; flex-direction:column; gap:6px; text-align:center;}
 .result-balance-label{font-size:13px; font-weight:800; color:var(--navy-soft); letter-spacing:.02em;}
@@ -294,7 +297,7 @@ body::after{
 .tier-row em{font-style:normal; font-size:11px; background:var(--yellow); color:var(--navy); padding:2px 7px; border-radius:99px; font-weight:900; margin-left:5px; white-space:nowrap;}
 
 .saved-card{display:flex; flex-direction:column; gap:10px;}
-.saved-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+.saved-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 8px;}
 .saved-head h3{margin:0; font-size:17px; font-weight:900; letter-spacing:-.01em;}
 .saved-total{font-size:22px; font-weight:900; color:var(--green); font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
 .saved-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; max-height:290px; overflow-y:auto;}
@@ -310,7 +313,7 @@ body::after{
 .share-card h3{margin:0; font-size:17px; font-weight:900;}
 .share-preview{margin:0; background:var(--cream); border:1.5px dashed #E6D3A4; border-radius:14px; padding:12px 14px; font-size:13.5px; line-height:1.65; font-weight:700; color:var(--navy-2); white-space:pre-line;}
 .share-btns{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-.share-btns .btn{padding:14px 10px; font-size:15px;}
+.share-btns .btn{padding:14px 8px; font-size:15px; white-space:nowrap;}
 .share-meta{display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:700; color:var(--navy-soft); text-align:center;}
 .share-meta b{color:var(--navy); font-weight:900;}
 
@@ -326,11 +329,46 @@ body::after{
   .app{padding-top:26px;}
   body::before{background-size:26px 26px;}
 }
+/* ---------- small screens (360~400px phones) ---------- */
+@media (max-width:400px){
+  .app{padding:14px 12px 30px;}
+  .card{padding:16px; border-radius:22px;}
+  .scene-card{gap:10px;}
+  .start-head h1{font-size:38px;}
+  .start-head .subtitle{font-size:16px;}
+  .start-line{font-size:16px;}
+  .rules li{font-size:13.5px; padding:9px 11px; gap:7px;}
+  .balance-box{padding:13px 15px 14px;}
+  .balance-num{font-size:37px;}
+  .balance-num span{font-size:19px;}
+  .delta-chip{font-size:12.5px; padding:4px 8px; top:10px; right:10px;}
+  .scene-title{font-size:20.5px;}
+  .scene-desc{font-size:14.5px;}
+  .choice{padding:13px 12px; font-size:15.5px; gap:8px; border-radius:16px;}
+  .choice .choice-label{gap:8px;}
+  .choice .choice-key{width:24px; height:24px; border-radius:8px; font-size:12.5px;}
+  .choice .choice-cost{font-size:12.5px; padding:3px 8px;}
+  .feedback{padding:12px;}
+  .feedback-line{font-size:14.5px;}
+  .btn-undo{padding:15px 12px; font-size:14px;}
+  .grade-badge{width:100px; height:100px; font-size:54px;}
+  .grade-name{font-size:29px;}
+  .result-balance{font-size:42px;}
+  .result-balance span{font-size:21px;}
+  .tier-row{padding:8px 10px; font-size:13px; gap:6px;}
+  .tier-range{font-size:11.5px;}
+  .tier-row em{font-size:10px; padding:2px 6px; margin-left:4px;}
+  .saved-head h3{font-size:16px;}
+  .saved-total{font-size:20px;}
+  .saved-list li{font-size:13.5px; padding:8px 2px;}
+  .share-btns .btn{font-size:14px; padding:14px 6px;}
+}
 @media (max-width:360px){
-  .start-head h1{font-size:36px;}
-  .balance-num{font-size:35px;}
-  .result-balance{font-size:41px;}
-  .scene-title{font-size:21px;}
+  .start-head h1{font-size:34px;}
+  .balance-num{font-size:33px;}
+  .result-balance{font-size:38px;}
+  .scene-title{font-size:19.5px;}
+  .choice{font-size:15px;}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important; transition:none !important;}
@@ -352,7 +390,7 @@ body::after{
       <p class="subtitle">월급날까지 7일 · 통장엔 <b>300,000원</b></p>
     </div>
     <div class="card start-card">
-      <p class="start-line">월급날까지 <b>7일</b> 남았다.<br>아침·저녁으로 찾아오는 <b>14장의 유혹</b>을<br>2택1로 버텨라.</p>
+      <p class="start-line">월급날까지 <b>7일</b> 남았다. 아침·저녁으로 찾아오는 <b>14장의 유혹</b>을 2택1로 버텨라.</p>
       <ul class="rules">
         <li>💸 고르면 잔고가 줄어든다</li>
         <li>🛡️ 참으면 그만큼 남는다</li>
@@ -391,9 +429,12 @@ body::after{
       <div class="feedback" id="feedback" hidden>
         <p class="feedback-line" id="feedback-line"></p>
         <div class="feedback-saved" id="feedback-saved"></div>
-        <button class="btn btn-primary btn-next" id="btn-next" type="button">다음 카드 →</button>
+        <div class="feedback-actions">
+          <button class="btn btn-ghost btn-undo" id="btn-undo" type="button" aria-label="방금 고른 선택을 취소하고 다시 고르기">↩ 바꾸기</button>
+          <button class="btn btn-primary btn-next" id="btn-next" type="button">다음 카드 →</button>
+        </div>
       </div>
-      <p class="hint" id="choice-hint">선택하면 얼마가 나가는지 공개돼요 · 키보드 1 / 2</p>
+      <p class="hint" id="choice-hint">선택하면 얼마가 나가는지 공개돼요 · 다시 고를 수 있어요</p>
     </div>
     <p class="footnote">오늘의 카드 · <span id="game-date">12월 28일</span> · 자정마다 카드가 바뀝니다</p>
   </section>
@@ -429,7 +470,7 @@ body::after{
       <p class="share-preview" id="share-preview"></p>
       <div class="share-btns">
         <button id="btn-copy" class="btn btn-primary" type="button">결과 복사 📋</button>
-        <button id="btn-image" class="btn btn-ghost" type="button">결과 이미지 저장 🖼️</button>
+        <button id="btn-image" class="btn btn-ghost" type="button">이미지 저장 🖼️</button>
       </div>
       <button id="btn-share" class="btn btn-ghost btn-block" type="button" hidden>공유 시트 열기</button>
       <div class="share-meta">
@@ -733,7 +774,7 @@ body::after{
     S.history.push({
       cardId: card.id, emoji: card.emoji, title: card.title, tag: card.tag,
       choiceLabel: chosen.label, cost: cost, saved: saved, saveItem: saveItem,
-      otherCost: other.cost
+      otherCost: other.cost, prevBalance: prevBalance
     });
 
     // reveal buttons
@@ -792,6 +833,31 @@ body::after{
     }
     if (navigator.vibrate && cost > 0){ try { navigator.vibrate(15); } catch(e){} }
     setTimeout(function(){ nextBtn.focus({preventScroll:true}); }, 80);
+  }
+
+  function undoChoice(){
+    if (!S || !S.chosen || S.finished || S.transitioning) return;
+    var last = S.history[S.history.length - 1];
+    if (!last) return;
+    S.history.pop();
+    var curBalance = S.balance;
+    S.balance = last.prevBalance;
+    S.chosen = false;
+
+    var btns = $('choices').querySelectorAll('.choice');
+    Array.prototype.forEach.call(btns, function(b){
+      b.disabled = false;
+      b.classList.remove('chosen', 'dim');
+      var costEl = b.querySelector('.choice-cost');
+      costEl.textContent = '?';
+      costEl.classList.remove('paid', 'free');
+    });
+    $('feedback').hidden = true;
+    $('choice-hint').hidden = false;
+    $('hud-delta').hidden = true;
+    setBalanceDisplay(S.balance, curBalance);
+    updateGauge(S.balance);
+    if (btns[0]) btns[0].focus({preventScroll:true});
   }
 
   function nextCard(){
@@ -1137,6 +1203,7 @@ body::after{
   /* ---------- events ---------- */
   $('btn-start').addEventListener('click', startGame);
   $('btn-next').addEventListener('click', nextCard);
+  $('btn-undo').addEventListener('click', undoChoice);
   $('btn-retry').addEventListener('click', function(){
     clearInterval(countdownTimer);
     startGame();
@@ -1171,6 +1238,9 @@ body::after{
     if (!gameActive || !S || S.finished) return;
     if (!S.chosen && !S.transitioning && (e.key === '1' || e.key === '2')){
       choose(Number(e.key) - 1);
+    } else if (S.chosen && (e.key === 'Backspace' || e.key === 'z' || e.key === 'Z')){
+      e.preventDefault();
+      undoChoice();
     } else if (S.chosen && (e.key === 'Enter' || e.key === ' ')){
       if (document.activeElement && document.activeElement.classList.contains('choice')) return;
       if (document.activeElement && document.activeElement.id === 'btn-next') return; // 네이티브 클릭에 맡김
