@@ -1,5 +1,7 @@
 # 텅장 서바이벌 — 월급날까지 7일
 
+[![첫선 Verified Debut](https://cheotseon.com/expo/verified/entry-my6ux1p3-jalem.svg)](https://cheotseon.com/expo/cert/CS-R1-E1353)
+
 월급날까지 7일, 통장에 30만 원. 아침·저녁으로 찾아오는 14장의 유혹 카드를 2택1로 버티는 3분 웹 게임입니다.
 
 - **플레이:** https://yongj7.github.io/tongjang-survival/
