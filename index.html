@@ -199,11 +199,11 @@ body::after{
 /* ---------- cards ---------- */
 .card{background:var(--paper); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); border:1px solid rgba(27,42,74,.05);}
 .footnote{margin:4px 0 0; text-align:center; font-size:12px; color:var(--navy-soft); font-weight:600; line-height:1.6;}
-.site-footer{margin-top:18px; display:flex; justify-content:center;}
-.site-footer a{display:block; line-height:0; border-radius:10px; transition:transform .12s ease;}
+.site-footer{margin-top:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; align-self:center; width:min(800px, calc(100vw - 24px));}
+.site-footer a{display:block; line-height:0; border-radius:10px; transition:transform .12s ease; max-width:100%;}
 .site-footer a:hover{transform:translateY(-2px);}
 .site-footer a:focus-visible{outline:3px solid var(--navy); outline-offset:3px;}
-.site-footer img{display:block; width:350px; max-width:100%; height:auto;}
+.site-footer img{display:block; width:auto; max-width:100%; height:auto;}
 .badge-soft{display:inline-flex; align-items:center; gap:6px; align-self:center; background:#fff; border:1.5px solid var(--line); color:var(--navy-2); font-size:13px; font-weight:800; padding:7px 14px; border-radius:999px; box-shadow:0 4px 14px -8px rgba(27,42,74,.35);}
 
 /* ---------- start ---------- */
@@ -490,6 +490,7 @@ body::after{
 
   <footer class="site-footer">
     <a href="https://cheotseon.com/expo/cert/CS-R1-E1353" target="_blank" rel="noopener"><img src="https://cheotseon.com/expo/verified/entry-my6ux1p3-jalem.svg" alt="첫선 Verified Debut" height="48" /></a>
+    <a href="https://pikwarp.com/g/tongjang-survival?utm_source=badge&utm_medium=embed" target="_blank" rel="noopener"><img src="https://pikwarp.com/badge/tongjang-survival.svg" alt="Playable on PIKWARP" height="48" /></a>
   </footer>
 </main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
